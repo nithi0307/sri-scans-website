@@ -208,31 +208,56 @@ document.addEventListener("click", (e) => {
     }
     summary.hidden = true;
 
-    const d = Object.fromEntries(new FormData(form));
-    const lines = [
-      "Hello Sri Scans, I'd like to book a scan.",
-      `Name: ${d.name.trim()}`,
-      `Mobile: ${d.phone.trim()}`,
-      `Scan: ${d.scan}`,
-      d.weeks ? `Weeks pregnant: ${d.weeks}` : "",
-      d.date ? `Preferred date: ${new Date(d.date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}` : "",
-      d.notes.trim() ? `Notes: ${d.notes.trim()}` : "",
-    ].filter(Boolean);
-
     if (!CLINIC.whatsapp) {
       status.textContent = CLINIC.phone
         ? `Online booking opens soon. Please call us on ${CLINIC.phone} to book.`
         : "Online booking opens soon. Please visit us at the clinic to book.";
       return;
     }
-    // Pop-up windows can be blocked, so hand over a real link to tap
-    const url = `https://wa.me/${CLINIC.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
-    status.innerHTML = 'Your request is ready. Open WhatsApp and press send to reach us.<br><a class="btn btn-whatsapp" target="_blank" rel="noopener"></a>';
+
+    const { message, ref } = bookingMessage(Object.fromEntries(new FormData(form)));
+    const url = `https://wa.me/${CLINIC.whatsapp}?text=${encodeURIComponent(message)}`;
+
+    // Open WhatsApp straight from the tap. If the browser blocks it,
+    // the button below does the same thing.
+    const win = window.open(url, "_blank");
+    if (win) win.opener = null;
+
+    status.innerHTML = win
+      ? `WhatsApp opened with your request (ref <strong></strong>). Press <b>Send</b> there to reach us.<br><a class="btn btn-ghost" target="_blank" rel="noopener">Didn't open? Open WhatsApp</a>`
+      : `Your request is ready (ref <strong></strong>). Open WhatsApp and press <b>Send</b> to reach us.<br><a class="btn btn-whatsapp" target="_blank" rel="noopener">Open WhatsApp</a>`;
+    $("strong", status).textContent = ref;
     const link = $("a", status);
     link.href = url;
-    link.textContent = "Open WhatsApp";
-    link.focus();
+    if (!win) link.focus();
   });
+
+  /* The WhatsApp message the clinic receives. *text* is bold in WhatsApp. */
+  function bookingMessage(d) {
+    const now = new Date();
+    const ref = `SS-${String(now.getDate()).padStart(2, "0")}${String(now.getMonth() + 1).padStart(2, "0")}-${Math.floor(100 + Math.random() * 900)}`;
+    const scan = SCANS.find((s) => s.name === d.scan || s.book === d.scan || s.name.startsWith(`${d.scan} `));
+    let date = "";
+    if (d.date) {
+      const [y, m, day] = d.date.split("-").map(Number); // parse as a local date, not UTC
+      date = new Date(y, m - 1, day).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "long", year: "numeric" });
+    }
+    // null = optional field left empty (dropped); "" = intentional blank line
+    const lines = [
+      "Hello Sri Scans, I'd like to book a scan.",
+      "",
+      `*Scan:* ${d.scan}`,
+      scan ? `*Usual window:* ${scan.win}` : null,
+      `*Name:* ${d.name.trim()}`,
+      `*Mobile:* ${d.phone.trim()}`,
+      d.weeks ? `*Weeks pregnant:* ${d.weeks}` : null,
+      date ? `*Preferred date:* ${date}` : null,
+      d.notes.trim() ? `*Notes:* ${d.notes.trim()}` : null,
+      "",
+      `Ref: ${ref}`,
+    ].filter((line) => line !== null);
+    return { message: lines.join("\n"), ref };
+  }
 
   summary.addEventListener("click", (e) => {
     const a = e.target.closest("a");
