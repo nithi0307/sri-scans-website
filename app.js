@@ -78,3 +78,91 @@ SCANS.forEach((scan) => {
   list.appendChild(li);
 });
 
+/* Week finder */
+const range = $("#week-range");
+const weekNum = $("#week-num");
+const tri = $("#finder-tri");
+const dueNow = $("#due-now");
+const dueNext = $("#due-next");
+const timeline = $("#timeline");
+
+function trimester(w) {
+  if (w <= 13) return "First trimester";
+  if (w <= 27) return "Second trimester";
+  return "Third trimester";
+}
+
+function inWindow(scan, w) {
+  if (scan.dots) return scan.dots.includes(w);
+  return w >= Math.floor(scan.s) && w <= Math.floor(scan.e);
+}
+
+function render(w) {
+  weekNum.textContent = w;
+  tri.textContent = trimester(w);
+  range.style.setProperty("--pct", `${((w - range.min) / (range.max - range.min)) * 100}%`);
+  range.setAttribute("aria-valuetext", `${w} weeks, ${trimester(w).toLowerCase()}`);
+  timeline.style.setProperty("--w", w);
+
+  const now = SCANS.filter((s) => inWindow(s, w));
+  const primary = now.find((s) => s.routine);
+  const others = now.filter((s) => s !== primary);
+  const next = SCANS.find((s) => s.routine && Math.floor(s.s) > w);
+  const advisedLine = others.length
+    ? `<p class="due-more">${primary ? "Also in this window" : "In this window"}, if advised: ${others.map((o) => o.name).join(", ")}</p>`
+    : "";
+
+  if (primary) {
+    dueNow.className = "due";
+    dueNow.innerHTML = `
+      <p class="due-label">Due around now</p>
+      <h3>${primary.name}</h3>
+      <p class="due-window">${primary.win}</p>
+      <p class="due-purpose">${primary.purpose}</p>
+      ${advisedLine}
+      <a class="btn due-book" href="#book" data-scan="${primary.book || primary.name}">Book this scan</a>`;
+  } else if (next) {
+    dueNow.className = "due due-empty";
+    dueNow.innerHTML = `
+      <p class="due-label">No routine scan due this week. Your next one:</p>
+      <h3>${next.name}</h3>
+      <p class="due-window">${next.win}</p>
+      ${advisedLine}
+      <a class="btn due-book" href="#book" data-scan="${next.book || next.name}">Book it ahead</a>`;
+  } else {
+    dueNow.className = "due due-empty";
+    dueNow.innerHTML = `
+      <p class="due-label">Your routine scans are complete</p>
+      <h3>Talk to us if your doctor advises another scan.</h3>
+      ${advisedLine}
+      <a class="btn due-book" href="#book">Ask about a scan</a>`;
+  }
+
+  if (next && primary) {
+    dueNext.hidden = false;
+    dueNext.innerHTML = `<span class="next-label">Next</span><strong>${next.name}</strong><span class="win">${next.win}</span>`;
+  } else {
+    dueNext.hidden = true;
+  }
+
+  $$(".tl-item").forEach((li) => {
+    const scan = SCANS.find((s) => s.id === li.dataset.id);
+    li.classList.toggle("is-now", inWindow(scan, w));
+    li.classList.toggle("is-next", !!next && scan === next && !inWindow(scan, w));
+  });
+}
+
+range.addEventListener("input", () => render(Number(range.value)));
+render(Number(range.value));
+
+/* "Book this scan" pre-selects the scan in the form */
+document.addEventListener("click", (e) => {
+  const link = e.target.closest("[data-scan]");
+  if (!link || !link.dataset.scan) return;
+  const select = $("#f-scan");
+  const match = [...select.options].find((o) => o.text === link.dataset.scan);
+  if (match) select.value = match.value || match.text;
+  const weeks = $("#f-weeks");
+  if (!weeks.value) weeks.value = range.value;
+});
+
