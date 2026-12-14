@@ -43,16 +43,18 @@ const SERVICES = (() => { try { return JSON.parse($("#site-services").textConten
    buttons lead to the booking form instead of dialling a blank number. */
 (function applyContact() {
   const digits = CLINIC.phone.replace(/[^\d+]/g, "");
+  // Links point to the booking page in the HTML; real numbers are switched in here.
   $$(".js-phone-link").forEach((a) => {
     if (digits) a.href = `tel:${digits}`;
-    else { a.href = "book.html"; a.removeAttribute("target"); }
   });
   $$(".js-phone-text").forEach((el) => {
     if (CLINIC.phone) el.textContent = CLINIC.phone;
   });
   $$(".js-wa-link").forEach((a) => {
-    if (CLINIC.whatsapp) a.href = `https://wa.me/${CLINIC.whatsapp}`;
-    else { a.href = "book.html"; a.removeAttribute("target"); }
+    if (!CLINIC.whatsapp) return;
+    a.href = `https://wa.me/${CLINIC.whatsapp}`;
+    a.target = "_blank";
+    a.rel = "noopener";
   });
   const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();
@@ -197,11 +199,16 @@ if (range) {
     "f-name": (v) => (v.trim().length < 2 ? "Enter your name" : ""),
     "f-phone": (v) => (v.replace(/\D/g, "").replace(/^91/, "").length !== 10 ? "Enter a 10-digit mobile number, for example 98400 12345" : ""),
     "f-scan": (v) => (!v ? "Choose the scan you need, or pick “Not sure, need advice”" : ""),
+    // optional, but if given it must be a sensible whole number of weeks
+    "f-weeks": (v) => (v && !(/^\d{1,2}$/.test(v.trim()) && +v >= 4 && +v <= 42) ? "Enter weeks as a number from 4 to 42, or leave it empty" : ""),
+    // optional, but not in the past
+    "f-date": (v) => (v && v < date.min ? "Choose today or a later date" : ""),
+    "f-consent": (v) => (!v ? "Tick this box so we can contact you about your booking" : ""),
   };
 
   function check(id) {
     const input = document.getElementById(id);
-    const msg = rules[id](input.value);
+    const msg = rules[id](input.type === "checkbox" ? (input.checked ? "yes" : "") : input.value);
     const err = document.getElementById(`${id}-err`);
     input.setAttribute("aria-invalid", msg ? "true" : "false");
     err.textContent = msg;
@@ -211,8 +218,8 @@ if (range) {
 
   Object.keys(rules).forEach((id) => {
     const input = document.getElementById(id);
-    input.addEventListener("blur", () => { if (input.value) check(id); });
-    input.addEventListener("input", () => { if (input.getAttribute("aria-invalid") === "true") check(id); });
+    input.addEventListener("blur", () => { if (input.value && input.type !== "checkbox") check(id); });
+    input.addEventListener(input.type === "checkbox" ? "change" : "input", () => { if (input.getAttribute("aria-invalid") === "true") check(id); });
   });
 
   form.addEventListener("submit", (e) => {
@@ -271,7 +278,7 @@ if (range) {
       `*Mobile:* ${d.phone.trim()}`,
       d.weeks ? `*Weeks pregnant:* ${d.weeks}` : null,
       date ? `*Preferred date:* ${date}` : null,
-      d.notes.trim() ? `*Notes:* ${d.notes.trim()}` : null,
+      d.notes.trim() ? `*Notes:* ${d.notes.trim().slice(0, 500)}` : null,
       "",
       `Ref: ${ref}`,
     ].filter((line) => line !== null);
