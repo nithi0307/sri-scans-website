@@ -12,12 +12,13 @@
           <form class="book-form" id="book-form" novalidate>
             <div class="field">
               <label for="f-name">Your name <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+              <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="f-name-hint f-name-err">
+              <p class="field-hint" id="f-name-hint">Booking for a child? Enter the parent or guardian's name, and add the child's name and age in the notes.</p>
               <p class="field-error" id="f-name-err" hidden></p>
             </div>
             <div class="field">
               <label for="f-phone">Mobile number <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="f-phone-hint f-phone-err">
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" required aria-describedby="f-phone-hint f-phone-err">
               <p class="field-hint" id="f-phone-hint">10-digit number, so we can call you back</p>
               <p class="field-error" id="f-phone-err" hidden></p>
             </div>
@@ -53,17 +54,26 @@
             <div class="field-row">
               <div class="field">
                 <label for="f-date">Preferred date</label>
-                <input id="f-date" name="date" type="date">
+                <input id="f-date" name="date" type="date" aria-describedby="f-date-err">
+                <p class="field-error" id="f-date-err" hidden></p>
               </div>
               <div class="field">
                 <label for="f-weeks">Weeks pregnant</label>
-                <input id="f-weeks" name="weeks" type="number" inputmode="numeric" min="4" max="42" aria-describedby="f-weeks-hint">
+                <input id="f-weeks" name="weeks" type="number" inputmode="numeric" min="4" max="42" aria-describedby="f-weeks-hint f-weeks-err">
                 <p class="field-hint" id="f-weeks-hint">If applicable</p>
+                <p class="field-error" id="f-weeks-err" hidden></p>
               </div>
             </div>
             <div class="field">
               <label for="f-notes">Anything we should know</label>
-              <textarea id="f-notes" name="notes" rows="3" placeholder="For example, your doctor's referral or a preferred time"></textarea>
+              <textarea id="f-notes" name="notes" rows="3" maxlength="500" placeholder="For example, your doctor's referral or a preferred time"></textarea>
+            </div>
+            <div class="field field-check">
+              <div class="check-row">
+                <input id="f-consent" name="consent" type="checkbox" required aria-describedby="f-consent-err">
+                <label for="f-consent">I agree to send these details to Sri Scans on WhatsApp so they can arrange my scan, as described in the <a href="privacy.html">privacy policy</a>. <span class="req" aria-hidden="true">*</span></label>
+              </div>
+              <p class="field-error" id="f-consent-err" hidden></p>
             </div>
             <button class="btn btn-primary btn-lg btn-block" type="submit">Send request on WhatsApp</button>
             <p class="form-status" id="form-status" role="status"></p>
@@ -79,17 +89,17 @@
             Chennai 600129
           </address>
           <ul class="visit-actions">
-            <li><a class="js-phone-link" href="tel:+910000000000">
+            <li><a class="js-phone-link" href="book.html">
               <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
               <span class="js-phone-text">Call us</span></a></li>
-            <li><a class="js-wa-link" href="https://wa.me/910000000000" target="_blank" rel="noopener">
+            <li><a class="js-wa-link" href="book.html">
               <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21l1.7-5.1A8.5 8.5 0 1 1 8.2 19.4z"/><path d="M9 10c.4 1.8 2.2 3.6 4 4l1.2-1.2 2 1-.4 1.4c-3.2.4-7.4-3.8-7-7l1.4-.4 1 2z"/></svg>
               WhatsApp</a></li>
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=152+Madipakkam+Medavakkam+Main+Road+Kovilambakkam+Chennai+600129" target="_blank" rel="noopener">
+            <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=12.9417286,80.1829222" target="_blank" rel="noopener">
               <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
               Get directions</a></li>
           </ul>
-          <a class="map-card" href="https://www.google.com/maps/search/?api=1&amp;query=152+Madipakkam+Medavakkam+Main+Road+Kovilambakkam+Chennai+600129" target="_blank" rel="noopener">
+          <a class="map-card" href="https://maps.app.goo.gl/fVUqHDajroWioxgKA" target="_blank" rel="noopener">
             <svg class="map-art" aria-hidden="true" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
               <rect width="320" height="200" fill="#3A40A3"/>
               <path d="M-10 150 C 80 120, 140 170, 330 90" stroke="#565CC0" stroke-width="18" fill="none"/>
