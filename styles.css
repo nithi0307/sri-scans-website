@@ -206,7 +206,7 @@ ul, ol { margin: 0; padding: 0; }
 .tl-name { font-family: var(--font-display); font-weight: 600; color: var(--indigo); font-size: 1.06rem; display: flex; gap: var(--space-2); align-items: baseline; flex-wrap: wrap; }
 .tl-tag {
   font-family: var(--font-body); font-size: 0.78rem; font-weight: 600; padding: 0.05rem 0.5rem; border-radius: 999px;
-  background: var(--green-soft); color: var(--green);
+  background: var(--green-soft); color: #06692F;  /* darker green: 5.9:1 on the pale green tag */
 }
 .tl-tag.advised { background: var(--indigo-soft); color: var(--indigo); }
 .tl-win { font-size: var(--fs-sm); color: var(--ink-2); font-variant-numeric: tabular-nums; }

@@ -26,6 +26,23 @@ PAGES = {
         "title": "About us | Sri Scans, Kovilambakkam",
         "description": "Sri Scans was founded in 2016 by Dr. T.A. Arivumani and Dr. T. Sripriya. Meet our FMF (UK) certified radiologist and see our accreditations.",
     },
+    "privacy": {
+        "path": "privacy.html",
+        "title": "Privacy policy | Sri Scans",
+        "description": "How Sri Scans handles the details you share through its website: what the booking form collects, where it goes, and your rights.",
+    },
+    "terms": {
+        "path": "terms.html",
+        "title": "Terms of use | Sri Scans",
+        "description": "Terms for using the Sri Scans website, including our medical information disclaimer and PC&PNDT Act notice.",
+    },
+    "404": {
+        "path": "404.html",
+        "title": "Page not found | Sri Scans",
+        "description": "This page doesn't exist. Go to the Sri Scans home page or book a scan.",
+        "noindex": True,
+        "base": True,
+    },
     "book": {
         "path": "book.html",
         "title": "Book a scan | Sri Scans, Kovilambakkam",
@@ -85,7 +102,7 @@ CTA_BAND = """    <section class="cta-band" aria-labelledby="cta-title">
         </div>
         <div class="cta-actions">
           <a class="btn btn-light btn-lg" href="book.html">Book a scan</a>
-          <a class="btn btn-outline-light btn-lg js-phone-link" href="tel:+910000000000"><span class="js-phone-text">Call us</span></a>
+          <a class="btn btn-outline-light btn-lg js-phone-link" href="book.html"><span class="js-phone-text">Call us</span></a>
         </div>
       </div>
     </section>"""
@@ -116,14 +133,17 @@ def build(out_dir: Path, preview: bool):
         for key in ILLUS:
             body = body.replace(f"{{{{ILLUS:{key}}}}}", illus(key))
         page = head + header + body + "\n" + footer.replace("  <script src=\"app.js\"", site_data + "  <script src=\"app.js\"")
-        current = {"home": name == "index", "about": name == "about", "book": name == "book", "visit": False}
+        current = {"home": name == "index", "about": name == "about", "book": name == "book", "visit": False,
+                   "privacy": name == "privacy", "terms": name == "terms"}
         for k, on in current.items():
             page = page.replace(f"{{{{AC_{k}}}}}", ' aria-current="page"' if on else "")
         page = (page.replace("{{TITLE}}", html.escape(meta["title"]))
                     .replace("{{DESCRIPTION}}", html.escape(meta["description"]))
                     .replace("{{PATH}}", meta["path"])
                     .replace("{{PAGE}}", name)
-                    .replace("{{ROBOTS}}", '  <meta name="robots" content="noindex, nofollow">\n' if preview else ""))
+                    .replace("{{ROBOTS}}", '  <meta name="robots" content="noindex, nofollow">\n' if preview or meta.get("noindex") else "")
+                    # the 404 page can be served at any path, so its relative links need a fixed base
+                    .replace("{{BASE}}", '  <base href="/">\n' if meta.get("base") else ""))
         if preview:
             page = page.replace(f'  <link rel="canonical" href="https://sriscans.in/{meta["path"]}">\n', "")
         assert "{{" not in page, f"unfilled token in {name}: {page[page.index('{{'):page.index('{{') + 40]}"
@@ -134,7 +154,7 @@ def build(out_dir: Path, preview: bool):
 def build_preview(dest: Path):
     if dest.exists():
         shutil.rmtree(dest)
-    keep = ["app.js", "styles.css", "header.css", "sections.css", "404.html", "_headers", "assets"]
+    keep = ["app.js", "styles.css", "header.css", "sections.css", "_headers", "assets"]
     dest.mkdir(parents=True)
     for k in keep:
         src = ROOT / k

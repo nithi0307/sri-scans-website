@@ -285,3 +285,38 @@
 .site-footer ul a, .site-footer p { font-size: 0.98rem; }
 .services2 { padding-top: var(--space-8); }
 .field input, .field select { height: 48px; }
+
+/* Booking consent */
+.field-check { margin-top: var(--space-1); }
+.check-row { display: flex; gap: var(--space-3); align-items: flex-start; }
+.check-row input { flex: none; width: 22px; height: 22px; margin-top: 2px; accent-color: var(--indigo); cursor: pointer; }
+.check-row label { font: 400 0.98rem/1.5 var(--font-body); color: var(--ink); cursor: pointer; }
+
+/* Legal pages */
+.page-hero-slim { padding-bottom: clamp(36px, 4vw, 56px); }
+.page-hero-404 { min-height: 62vh; display: grid; align-items: center; }
+.legal { padding: var(--space-8) 0 var(--space-9); }
+.legal-body { max-width: 760px; }
+.legal-body h2 { font-size: var(--fs-lg); margin: var(--space-7) 0 var(--space-3); }
+.legal-body h2:first-child { margin-top: 0; }
+.legal-body p, .legal-body li { font-size: 1.06rem; line-height: 1.7; color: var(--ink); }
+.legal-body p + p { margin-top: var(--space-3); }
+.legal-body ul { padding-left: 1.2rem; display: grid; gap: var(--space-2); }
+.legal-notice, .prep-list .prep-notice {
+  border-radius: 16px; background: #FFF6E5; border: 1px solid #F1C77A;
+}
+.legal-notice { display: grid; gap: var(--space-1); padding: var(--space-5); margin-bottom: var(--space-7); }
+.legal-notice strong, .prep-list .prep-notice strong { color: #7A4A00; }
+.legal-notice span, .prep-list .prep-notice span { color: #5C3A06; }
+.prep-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Footer notice and legal links */
+.footer-notice { margin-top: var(--space-7); padding: var(--space-4) var(--space-5); border-radius: 12px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); }
+.footer-notice p { font-size: 0.95rem; color: #D3D7F7; }
+.footer-notice strong { color: var(--white); }
+.footer-base { display: flex; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; margin-top: var(--space-5); }
+.footer-legal { list-style: none; display: flex; gap: var(--space-5); margin: 0; }
+.footer-legal a { font-size: 0.9rem; color: #D3D7F7; }
+.footer-legal a[aria-current="page"] { color: var(--glow); }
+@media (max-width: 960px) { .prep-list { grid-template-columns: minmax(0, 1fr); } }
+.site-footer .footer-legal { display: flex; gap: var(--space-5); }
