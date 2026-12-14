@@ -166,3 +166,79 @@ document.addEventListener("click", (e) => {
   if (!weeks.value) weeks.value = range.value;
 });
 
+/* Booking form: validates, then opens WhatsApp with a prefilled message */
+(function bookingForm() {
+  const form = $("#book-form");
+  const summary = $("#error-summary");
+  const status = $("#form-status");
+  const date = $("#f-date");
+  date.min = new Date().toISOString().slice(0, 10);
+
+  const rules = {
+    "f-name": (v) => (v.trim().length < 2 ? "Enter your name" : ""),
+    "f-phone": (v) => (v.replace(/\D/g, "").replace(/^91/, "").length !== 10 ? "Enter a 10-digit mobile number, for example 98400 12345" : ""),
+    "f-scan": (v) => (!v ? "Choose the scan you need, or pick “Not sure, need advice”" : ""),
+  };
+
+  function check(id) {
+    const input = document.getElementById(id);
+    const msg = rules[id](input.value);
+    const err = document.getElementById(`${id}-err`);
+    input.setAttribute("aria-invalid", msg ? "true" : "false");
+    err.textContent = msg;
+    err.hidden = !msg;
+    return msg;
+  }
+
+  Object.keys(rules).forEach((id) => {
+    const input = document.getElementById(id);
+    input.addEventListener("blur", () => { if (input.value) check(id); });
+    input.addEventListener("input", () => { if (input.getAttribute("aria-invalid") === "true") check(id); });
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const errors = Object.keys(rules).map((id) => [id, check(id)]).filter(([, m]) => m);
+    if (errors.length) {
+      summary.hidden = false;
+      $("ul", summary).innerHTML = errors.map(([id, m]) => `<li><a href="#${id}">${m}</a></li>`).join("");
+      summary.focus();
+      status.textContent = "";
+      return;
+    }
+    summary.hidden = true;
+
+    const d = Object.fromEntries(new FormData(form));
+    const lines = [
+      "Hello Sri Scans, I'd like to book a scan.",
+      `Name: ${d.name.trim()}`,
+      `Mobile: ${d.phone.trim()}`,
+      `Scan: ${d.scan}`,
+      d.weeks ? `Weeks pregnant: ${d.weeks}` : "",
+      d.date ? `Preferred date: ${new Date(d.date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}` : "",
+      d.notes.trim() ? `Notes: ${d.notes.trim()}` : "",
+    ].filter(Boolean);
+
+    if (!CLINIC.whatsapp) {
+      status.textContent = CLINIC.phone
+        ? `Online booking opens soon. Please call us on ${CLINIC.phone} to book.`
+        : "Online booking opens soon. Please visit us at the clinic to book.";
+      return;
+    }
+    // Pop-up windows can be blocked, so hand over a real link to tap
+    const url = `https://wa.me/${CLINIC.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
+    status.innerHTML = 'Your request is ready. Open WhatsApp and press send to reach us.<br><a class="btn btn-whatsapp" target="_blank" rel="noopener"></a>';
+    const link = $("a", status);
+    link.href = url;
+    link.textContent = "Open WhatsApp";
+    link.focus();
+  });
+
+  summary.addEventListener("click", (e) => {
+    const a = e.target.closest("a");
+    if (!a) return;
+    e.preventDefault();
+    document.querySelector(a.getAttribute("href")).focus();
+  });
+})();
+
