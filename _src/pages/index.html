@@ -1,0 +1,94 @@
+  <main id="main">
+    <!-- HERO: live ultrasound scan field -->
+    <section class="hero-dark" aria-labelledby="hero-title">
+      <canvas class="scan-field" aria-hidden="true"></canvas>
+      <div class="wrap hero-dark-grid">
+        <div class="hero-copy">
+          <p class="hero-place">Caring for families in Kovilambakkam since 2016</p>
+          <h1 id="hero-title">Fetal and women's ultrasound, led by an FMF&#8209;certified radiologist.</h1>
+          <p class="lede">A doctor-run imaging clinic for every stage of pregnancy, fertility care and general ultrasound, with 3D/4D and colour Doppler, reported by Dr.&nbsp;Sripriya&nbsp;T.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-light btn-lg" href="book.html">Book a scan</a>
+            <a class="btn btn-outline-light btn-lg" href="#journey">See scans by week</a>
+          </div>
+        </div>
+{{FINDER}}
+      </div>
+    </section>
+
+    <!-- Explore: illustrated cards overlapping the hero -->
+    <section class="explore" aria-labelledby="explore-title">
+      <div class="wrap">
+        <h2 id="explore-title" class="explore-title">What we scan</h2>
+        <ul class="explore-row">
+          <li><a class="explore-card" href="#journey">{{ILLUS:pregnancy}}<span>Pregnancy scans</span></a></li>
+          <li><a class="explore-card" href="#svc-fertility">{{ILLUS:fertility}}<span>Fertility imaging</span></a></li>
+          <li><a class="explore-card" href="#svc-women">{{ILLUS:women}}<span>Women's imaging</span></a></li>
+          <li><a class="explore-card" href="#svc-doppler">{{ILLUS:doppler}}<span>Doppler studies</span></a></li>
+          <li><a class="explore-card" href="#svc-general">{{ILLUS:general}}<span>Child and general</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Stats band: verified facts only -->
+    <section class="stats" id="credentials" aria-labelledby="stats-title">
+      <div class="wrap stats-grid">
+        <div class="stats-intro">
+          <h2 id="stats-title">Specialist care, close to home</h2>
+          <p>Sri Scans brings fetal medicine standards to Kovilambakkam: scans performed and reported by a radiologist certified by the Fetal Medicine Foundation, UK.</p>
+          <a class="text-link-light" href="about.html">About the clinic</a>
+        </div>
+        <dl class="stat-list">
+          <div class="stat"><dt>Opened in</dt><dd><strong>2016</strong><span>Inaugurated on 18 March 2016 by Prof. Dr. T.S. Swaminathan</span></dd></div>
+          <div class="stat"><dt>FMF (UK) certifications</dt><dd><strong>5</strong><span>NT scan, fetal anatomy, preeclampsia screening, obstetric Doppler and cervical assessment</span></dd></div>
+          <div class="stat"><dt>Pregnancy scans mapped</dt><dd><strong>10</strong><span>From the dating scan to the biophysical profile, across 40 weeks</span></dd></div>
+          <div class="stat"><dt>Research degree</dt><dd><strong>PhD</strong><span>In fetal echocardiography, alongside DMRD and DNB in radiology</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+{{JOURNEY}}
+
+    <!-- Services: sideways-scrolling illustrated cards -->
+    <section class="services2" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head section-head-row">
+          <div>
+            <h2 id="services-title">Everything we scan</h2>
+            <p>Beyond pregnancy: fertility imaging, Doppler studies, high-frequency scans and scans for children.</p>
+          </div>
+          <div class="scroller-btns">
+            <button class="round-btn" type="button" data-scroll="-1" aria-label="Previous services" aria-controls="svc-track"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button class="round-btn" type="button" data-scroll="1" aria-label="Next services" aria-controls="svc-track"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="svc-track" id="svc-track" tabindex="0" aria-label="Services, scroll sideways">
+{{SERVICE_CARDS}}
+      </div>
+    </section>
+
+    <!-- Radiologist teaser -->
+    <section class="split" aria-labelledby="teaser-title">
+      <div class="wrap split-grid">
+        <div class="split-visual" aria-hidden="true">
+          <div class="portrait-placeholder"><span>ST</span></div>
+          <div class="split-badge"><strong>FMF, UK</strong><span>Certified for NT and fetal anatomy scans</span></div>
+        </div>
+        <div class="split-copy">
+          <h2 id="teaser-title">Meet your radiologist</h2>
+          <p class="split-lede">Dr. Sripriya Thiruvengadathan, DMRD, DNB, PhD, is the radiologist at Sri Scans. Her special interests are women's imaging, infertility imaging and fetal imaging.</p>
+          <ul class="feature-list">
+            <li><strong>Trained at Barnard Institute of Radiology</strong><span>DMRD and DNB, Rajiv Gandhi Government General Hospital, Chennai</span></li>
+            <li><strong>Author and teacher</strong><span>Wrote “3D USG in gynaecology” for the IRIA Comprehensive Textbook of Clinical Radiology</span></li>
+            <li><strong>Breast imaging training</strong><span>Mentorship programme of the Breast Imaging Society of India</span></li>
+          </ul>
+          <a class="btn btn-dark btn-lg" href="about.html#doctor">Read her full profile</a>
+        </div>
+      </div>
+    </section>
+
+{{FAQ}}
+
+{{CTA_BAND}}
+  </main>
