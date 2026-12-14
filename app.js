@@ -466,3 +466,35 @@ drawer.addEventListener("keydown", (e) => {
 });
 desktop.addEventListener("change", (e) => { if (e.matches) closeDrawer(); });
 
+/* Compact header: the search row slides away after scrolling past the hero top */
+(function compact() {
+  let ticking = false;
+  const update = () => {
+    const on = desktop.matches && window.scrollY > 160 && !header.contains(document.activeElement);
+    header.classList.toggle("is-compact", on);
+    document.documentElement.classList.toggle("hdr-compact", on);
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  header.addEventListener("focusin", update);
+  update();
+})();
+
+/* Scroll-spy: highlight the menu item for the section in view */
+(function scrollSpy() {
+  const links = $$(".menu-link[data-spy]");
+  // section id -> menu item it belongs to
+  const owner = { journey: "journey", services: "services", doctor: "doctor", questions: "doctor", book: "book" };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      const key = owner[en.target.id];
+      links.forEach((l) => l.classList.toggle("is-active", l.dataset.spy === key));
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  ["journey", "services", "doctor", "questions", "book"].forEach((id) => io.observe(document.getElementById(id)));
+  // above the first section, nothing is highlighted
+  const hero = $(".hero");
+  new IntersectionObserver(([en]) => { if (en.isIntersecting) links.forEach((l) => l.classList.remove("is-active")); },
+    { rootMargin: "-45% 0px -50% 0px" }).observe(hero);
+})();
