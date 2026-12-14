@@ -36,28 +36,34 @@ const SCANS = [
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+/* Service groups, written into every page by the build (from _src/services.json) */
+const SERVICES = (() => { try { return JSON.parse($("#site-services").textContent); } catch { return []; } })();
+
 /* Contact links. Until the numbers are filled in, call and WhatsApp
    buttons lead to the booking form instead of dialling a blank number. */
 (function applyContact() {
   const digits = CLINIC.phone.replace(/[^\d+]/g, "");
   $$(".js-phone-link").forEach((a) => {
     if (digits) a.href = `tel:${digits}`;
-    else { a.href = "#book"; a.removeAttribute("target"); }
+    else { a.href = "book.html"; a.removeAttribute("target"); }
   });
   $$(".js-phone-text").forEach((el) => {
     if (CLINIC.phone) el.textContent = CLINIC.phone;
   });
   $$(".js-wa-link").forEach((a) => {
     if (CLINIC.whatsapp) a.href = `https://wa.me/${CLINIC.whatsapp}`;
-    else { a.href = "#book"; a.removeAttribute("target"); }
+    else { a.href = "book.html"; a.removeAttribute("target"); }
   });
   const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();
 })();
 
-/* Timeline */
+/* Which page are we on? Each feature below runs only where its section exists. */
+const PAGE = document.body.dataset.page || "index";
+
+/* Timeline (home) */
 const list = $("#tl-list");
-SCANS.forEach((scan) => {
+if (list) SCANS.forEach((scan) => {
   const li = document.createElement("li");
   li.className = "tl-item";
   li.dataset.id = scan.id;
@@ -98,11 +104,12 @@ function inWindow(scan, w) {
 }
 
 function render(w) {
+  if (!range) return;
   weekNum.textContent = w;
   tri.textContent = trimester(w);
   range.style.setProperty("--pct", `${((w - range.min) / (range.max - range.min)) * 100}%`);
   range.setAttribute("aria-valuetext", `${w} weeks, ${trimester(w).toLowerCase()}`);
-  timeline.style.setProperty("--w", w);
+  if (timeline) timeline.style.setProperty("--w", w);
 
   const now = SCANS.filter((s) => inWindow(s, w));
   const primary = now.find((s) => s.routine);
@@ -120,7 +127,7 @@ function render(w) {
       <p class="due-window">${primary.win}</p>
       <p class="due-purpose">${primary.purpose}</p>
       ${advisedLine}
-      <a class="btn due-book" href="#book" data-scan="${primary.book || primary.name}">Book this scan</a>`;
+      <a class="btn due-book" href="${bookUrl(primary, w)}">Book this scan</a>`;
   } else if (next) {
     dueNow.className = "due due-empty";
     dueNow.innerHTML = `
@@ -128,14 +135,14 @@ function render(w) {
       <h3>${next.name}</h3>
       <p class="due-window">${next.win}</p>
       ${advisedLine}
-      <a class="btn due-book" href="#book" data-scan="${next.book || next.name}">Book it ahead</a>`;
+      <a class="btn due-book" href="${bookUrl(next, w)}">Book it ahead</a>`;
   } else {
     dueNow.className = "due due-empty";
     dueNow.innerHTML = `
       <p class="due-label">Your routine scans are complete</p>
       <h3>Talk to us if your doctor advises another scan.</h3>
       ${advisedLine}
-      <a class="btn due-book" href="#book">Ask about a scan</a>`;
+      <a class="btn due-book" href="book.html?scan=Not+sure%2C+need+advice&weeks=${w}">Ask about a scan</a>`;
   }
 
   if (next && primary) {
@@ -152,27 +159,39 @@ function render(w) {
   });
 }
 
-range.addEventListener("input", () => render(Number(range.value)));
-render(Number(range.value));
+function bookUrl(scan, w) {
+  const name = scan.book || (scan.id === "nipt" ? "NIPT" : scan.name);
+  return `book.html?${new URLSearchParams({ scan: name, weeks: w })}`;
+}
 
-/* "Book this scan" pre-selects the scan in the form */
-document.addEventListener("click", (e) => {
-  const link = e.target.closest("[data-scan]");
-  if (!link || !link.dataset.scan) return;
+if (range) {
+  range.addEventListener("input", () => render(Number(range.value)));
+  render(Number(range.value));
+}
+
+/* Booking page: fill in the scan and week passed from "Book this scan" links */
+(function prefillBooking() {
   const select = $("#f-scan");
-  const match = [...select.options].find((o) => o.text === link.dataset.scan);
-  if (match) select.value = match.value || match.text;
-  const weeks = $("#f-weeks");
-  if (!weeks.value) weeks.value = range.value;
-});
+  if (!select) return;
+  const params = new URLSearchParams(location.search);
+  const scan = params.get("scan");
+  const weeks = params.get("weeks");
+  if (scan) {
+    const match = [...select.options].find((o) => o.text === scan);
+    if (match) select.value = match.value || match.text;
+  }
+  if (weeks && /^\d{1,2}$/.test(weeks)) $("#f-weeks").value = weeks;
+})();
 
 /* Booking form: validates, then opens WhatsApp with a prefilled message */
 (function bookingForm() {
   const form = $("#book-form");
+  if (!form) return;
   const summary = $("#error-summary");
   const status = $("#form-status");
   const date = $("#f-date");
-  date.min = new Date().toISOString().slice(0, 10);
+  const today = new Date();
+  date.min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
 
   const rules = {
     "f-name": (v) => (v.trim().length < 2 ? "Enter your name" : ""),
@@ -280,10 +299,10 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   $$(".drop-scans").forEach((ul) => {
     const routine = ul.dataset.routine === "true";
     ul.innerHTML = SCANS.filter((s) => s.routine === routine)
-      .map((s) => `<li><a href="#scan-${s.id}" data-goto-scan="${s.id}">${s.name}<span class="wk">${shortWin(s)}</span></a></li>`).join("");
+      .map((s) => `<li><a href="index.html#scan-${s.id}" data-goto-scan="${s.id}">${s.name}<span class="wk">${shortWin(s)}</span></a></li>`).join("");
   });
   $(".drawer-scans").innerHTML = SCANS
-    .map((s) => `<li><a href="#scan-${s.id}" data-goto-scan="${s.id}">${s.name}<span class="wk">${shortWin(s)}</span></a></li>`).join("");
+    .map((s) => `<li><a href="index.html#scan-${s.id}" data-goto-scan="${s.id}">${s.name}<span class="wk">${shortWin(s)}</span></a></li>`).join("");
 })();
 
 /* Jump to a scan: move the week finder to it, scroll to its timeline row, flash it */
@@ -295,6 +314,7 @@ function flash(el) {
 function goToScan(id) {
   const scan = SCANS.find((s) => s.id === id);
   if (!scan) return;
+  if (!range || !list) { location.href = `index.html#scan-${id}`; return; }  // timeline lives on the home page
   range.value = Math.min(40, Math.max(5, Math.ceil(scan.dots ? scan.dots[0] : scan.s)));
   render(Number(range.value));
   const row = document.getElementById(`scan-${id}`);
@@ -302,12 +322,22 @@ function goToScan(id) {
   history.replaceState(null, "", `#scan-${id}`);
   flash(row);
 }
-function goToTarget(hash) {
-  const el = document.querySelector(hash);
-  if (!el) return;
-  el.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: el.matches(".svc") ? "center" : "start" });
-  history.replaceState(null, "", hash);
-  if (el.matches(".svc")) flash(el);
+/* Go to "page.html#section": scroll if it's on this page, otherwise open that page */
+function goToTarget(target) {
+  const [file, frag = ""] = target.split("#");
+  const onThisPage = !file || file === `${PAGE}.html`;
+  const el = frag && onThisPage ? document.getElementById(frag) : null;
+  if (!el) { location.href = target; return; }
+  const smooth = reducedMotion.matches ? "auto" : "smooth";
+  if (el.matches(".svc-card")) {  // a card in the sideways row: bring the row into view, then the card
+    $("#services").scrollIntoView({ behavior: smooth, block: "start" });
+    const track = $("#svc-track");
+    track.scrollTo({ left: el.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft), behavior: smooth });
+    setTimeout(() => flash(el), 350);
+  } else {
+    el.scrollIntoView({ behavior: smooth, block: "start" });
+  }
+  history.replaceState(null, "", `#${frag}`);
 }
 
 /* Dropdowns: hover on desktop pointers, click/tap and keyboard everywhere */
@@ -349,9 +379,9 @@ function goToTarget(hash) {
 /* Menu and drawer links to scans and service groups */
 document.addEventListener("click", (e) => {
   const scanLink = e.target.closest("[data-goto-scan]");
-  if (scanLink) { e.preventDefault(); closeDrawer(); goToScan(scanLink.dataset.gotoScan); return; }
-  const svcLink = e.target.closest('a[href^="#svc-"]');
-  if (svcLink) { e.preventDefault(); closeDrawer(); goToTarget(svcLink.getAttribute("href")); }
+  if (scanLink && list) { e.preventDefault(); closeDrawer(); goToScan(scanLink.dataset.gotoScan); return; }
+  const svcLink = e.target.closest('a[href*="#svc-"]');
+  if (svcLink && $("#svc-track")) { e.preventDefault(); closeDrawer(); goToTarget(`#${svcLink.getAttribute("href").split("#")[1]}`); }
 });
 
 /* Search: scans, services and pages, with keyboard support */
@@ -363,17 +393,18 @@ document.addEventListener("click", (e) => {
 
   const index = [
     ...SCANS.map((s) => ({ name: s.name, kind: s.routine ? "Pregnancy scan, for all mothers" : "Pregnancy scan, if advised", meta: s.dots ? "28, 32, 36 wk" : s.win.replace(/ weeks?/g, " wk").replace("11 wk to 13 wk 6 days", "11–13+6 wk").replace(/(\d+) to (\d+)/, "$1–$2").replace(/^At (the end of )?/, "").replace("From 10 to 11 wk onwards", "10+ wk"), terms: `${s.name} ${s.tags}`, run: () => goToScan(s.id) })),
-    ...$$(".svc").flatMap((art) => {
-      const group = $("h3", art).textContent;
+    ...SERVICES.flatMap((svc) => {
+      const go = () => goToTarget(`${$("#svc-track") ? "" : "index.html"}#svc-${svc.id}`);
       return [
-        { name: group, kind: "Service group", terms: group, run: () => goToTarget(`#${art.id}`) },
-        ...$$("li", art).map((li) => ({ name: li.textContent, kind: group, terms: `${li.textContent} ${group}`, run: () => goToTarget(`#${art.id}`) })),
+        { name: svc.title, kind: "Service group", terms: `${svc.title} ${svc.blurb}`, run: go },
+        ...svc.items.map((item) => ({ name: item, kind: svc.title, terms: `${item} ${svc.title}`, run: go })),
       ];
     }),
-    { name: "Dr. Sripriya T, our radiologist", kind: "About us", terms: "doctor radiologist sripriya fmf qualifications", run: () => goToTarget("#doctor") },
-    { name: "Book a scan", kind: "Appointments", terms: "book appointment slot booking", run: () => { goToTarget("#book"); setTimeout(() => $("#f-name").focus({ preventScroll: true }), 500); } },
-    { name: "Address and directions", kind: "Visit us", terms: "address location map directions kovilambakkam madipakkam medavakkam", run: () => goToTarget("#visit") },
-    { name: "Common questions", kind: "Help", terms: "faq questions help", run: () => goToTarget("#questions") },
+    { name: "Dr. Sripriya T, our radiologist", kind: "About us", terms: "doctor radiologist sripriya fmf qualifications", run: () => goToTarget("about.html#doctor") },
+    { name: "About Sri Scans", kind: "About us", terms: "about story founders clinic history", run: () => goToTarget("about.html") },
+    { name: "Book a scan", kind: "Appointments", terms: "book appointment slot booking", run: () => goToTarget("book.html") },
+    { name: "Address and directions", kind: "Visit us", terms: "address location map directions kovilambakkam madipakkam medavakkam", run: () => goToTarget("book.html#visit") },
+    { name: "Common questions", kind: "Help", terms: "faq questions help", run: () => goToTarget("index.html#questions") },
   ];
 
   let results = [];
@@ -505,21 +536,167 @@ desktop.addEventListener("change", (e) => { if (e.matches) closeDrawer(); });
   update();
 })();
 
-/* Scroll-spy: highlight the menu item for the section in view */
+/* Scroll-spy (home): highlight Pregnancy scans / Services while their sections are in view */
 (function scrollSpy() {
   const links = $$(".menu-link[data-spy]");
-  // section id -> menu item it belongs to
-  const owner = { journey: "journey", services: "services", doctor: "doctor", questions: "doctor", book: "book" };
-  const io = new IntersectionObserver((entries) => {
+  const sections = ["journey", "services"].map((id) => document.getElementById(id)).filter(Boolean);
+  if (!links.length || !sections.length) return;
+  const spy = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
-      if (!en.isIntersecting) return;
-      const key = owner[en.target.id];
-      links.forEach((l) => l.classList.toggle("is-active", l.dataset.spy === key));
+      if (en.isIntersecting) links.forEach((l) => l.classList.toggle("is-active", l.dataset.spy === en.target.id));
+      else links.forEach((l) => { if (l.dataset.spy === en.target.id) l.classList.remove("is-active"); });
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
-  ["journey", "services", "doctor", "questions", "book"].forEach((id) => io.observe(document.getElementById(id)));
-  // above the first section, nothing is highlighted
-  const hero = $(".hero");
-  new IntersectionObserver(([en]) => { if (en.isIntersecting) links.forEach((l) => l.classList.remove("is-active")); },
-    { rootMargin: "-45% 0px -50% 0px" }).observe(hero);
+  sections.forEach((s) => spy.observe(s));
 })();
+
+/* Services row: previous / next buttons and arrow keys */
+(function servicesScroller() {
+  const track = $("#svc-track");
+  if (!track) return;
+  const prev = $('[data-scroll="-1"]');
+  const next = $('[data-scroll="1"]');
+  const step = () => (track.querySelector(".svc-card")?.offsetWidth || 340) + 24;
+  const go = (dir) => track.scrollBy({ left: dir * step(), behavior: reducedMotion.matches ? "auto" : "smooth" });
+  const update = () => {
+    prev.disabled = track.scrollLeft <= 4;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  };
+  prev.addEventListener("click", () => go(-1));
+  next.addEventListener("click", () => go(1));
+  track.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+  });
+  track.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
+
+/* Arriving from another page at index.html#scan-… or #svc-… */
+(function arrive() {
+  const id = location.hash.slice(1);
+  if (!id) return;
+  if (id.startsWith("scan-") && list) requestAnimationFrame(() => goToScan(id.slice(5)));
+  else if (id.startsWith("svc-") && $("#svc-track")) setTimeout(() => goToTarget(`#${id}`), 150);
+})();
+
+/* ------------------------------------------------------------------
+   Scan field: a live ultrasound "fan" of speckle dots with a slow
+   sonar sweep, drawn behind the hero. Decorative only.
+   ------------------------------------------------------------------ */
+$$(".scan-field").forEach((canvas) => {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const soft = canvas.classList.contains("scan-field-soft");
+  const READOUTS = soft ? [] : ["CRL 45.2 mm", "NT 1.4 mm", "FHR 152 bpm", "GA 11w 4d", "PI 1.08"];
+  let dots = [], W = 0, H = 0, apex, radius, spread, running = false, raf = 0, last = 0;
+
+  // A small seeded random, so the speckle looks the same on every visit
+  let seed = 7;
+  const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+  function layout() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const wide = W > 900;
+    apex = soft ? { x: W * 0.86, y: -H * 0.3 } : { x: wide ? W * 0.7 : W * 0.62, y: -H * 0.04 };
+    radius = soft ? H * 1.45 : Math.max(H * 1.0, 560);
+    spread = soft ? 0.9 : 1.05;  // half-angle of the fan, in radians
+    seed = 7; dots = [];
+    const rows = soft ? 34 : 64;
+    for (let r = 0; r < rows; r++) {
+      const depth = 0.18 + (r / rows) * 0.82;
+      const count = Math.round(26 + depth * (soft ? 60 : 110));
+      for (let i = 0; i < count; i++) {
+        const a = -spread + (i / (count - 1)) * spread * 2 + (rand() - 0.5) * 0.02;
+        const rr = radius * depth + (rand() - 0.5) * 6;
+        // speckle: brighter bands, like tissue layers
+        const band = 0.5 + 0.5 * Math.sin(depth * 22 + Math.sin(a * 3) * 2);
+        const wall1 = Math.exp(-(((depth - (0.5 + Math.sin(a * 2.2) * 0.05)) / 0.035) ** 2));
+        const wall2 = Math.exp(-(((depth - (0.84 + Math.cos(a * 1.7) * 0.04)) / 0.05) ** 2));
+        const bright = Math.min(1, band * 0.55 + wall1 * 0.9 + wall2 * 0.7);
+        dots.push({ a, x: apex.x + Math.sin(a) * rr, y: apex.y + Math.cos(a) * rr, b: 0.12 + bright * 0.85 * (0.4 + rand() * 0.6), s: 1.1 + rand() * 1.7 + bright, g: rand() < 0.1 + wall1 * 0.25 });
+      }
+    }
+  }
+
+  function fanPath(rOuter) {
+    ctx.beginPath();
+    ctx.moveTo(apex.x, apex.y);
+    ctx.arc(apex.x, apex.y, rOuter, Math.PI / 2 - spread, Math.PI / 2 + spread);
+    ctx.closePath();
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    const sweep = Math.sin(t / 2600) * spread * 0.92;  // the sonar line swings across the fan
+    // the lit sector, like the image area of a scan screen
+    const lit = ctx.createRadialGradient(apex.x, apex.y, radius * 0.1, apex.x, apex.y, radius);
+    lit.addColorStop(0, `rgba(80, 90, 200, ${soft ? 0.18 : 0.28})`);
+    lit.addColorStop(1, "rgba(80, 90, 200, 0)");
+    fanPath(radius); ctx.fillStyle = lit; ctx.fill();
+    // sector edges
+    ctx.strokeStyle = `rgba(170, 178, 255, ${soft ? 0.12 : 0.22})`; ctx.lineWidth = 1;
+    [-spread, spread].forEach((a) => {
+      ctx.beginPath(); ctx.moveTo(apex.x, apex.y);
+      ctx.lineTo(apex.x + Math.sin(a) * radius, apex.y + Math.cos(a) * radius); ctx.stroke();
+    });
+    // depth scale ticks along the left edge
+    if (!soft) {
+      ctx.fillStyle = "rgba(170, 178, 255, 0.45)";
+      for (let k = 1; k <= 9; k++) {
+        const rr = radius * (k / 10), a = -spread - 0.04;
+        ctx.fillRect(apex.x + Math.sin(a) * rr - 3, apex.y + Math.cos(a) * rr, k % 5 === 0 ? 8 : 5, 1.5);
+      }
+    }
+    for (const d of dots) {
+      const near = Math.max(0, 1 - Math.abs(d.a - sweep) * 5);
+      const alpha = Math.min(1, d.b * (soft ? 0.7 : 1.1) + near * 0.6);
+      ctx.fillStyle = d.g || near > 0.6 ? `rgba(124, 240, 172, ${alpha})` : `rgba(170, 178, 255, ${alpha})`;
+      ctx.fillRect(d.x, d.y, d.s, d.s);
+    }
+    // sweep line
+    const grad = ctx.createLinearGradient(apex.x, apex.y, apex.x + Math.sin(sweep) * radius, apex.y + Math.cos(sweep) * radius);
+    grad.addColorStop(0, "rgba(124, 240, 172, 0)");
+    grad.addColorStop(1, `rgba(124, 240, 172, ${soft ? 0.18 : 0.35})`);
+    ctx.strokeStyle = grad; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(apex.x, apex.y); ctx.lineTo(apex.x + Math.sin(sweep) * radius, apex.y + Math.cos(sweep) * radius); ctx.stroke();
+    // floating readouts, like an ultrasound screen
+    if (READOUTS.length && W > 700) {
+      ctx.font = "500 12px Lexend, system-ui, sans-serif";
+      READOUTS.forEach((label, i) => {
+        const a = -spread * 0.75 + (i / (READOUTS.length - 1)) * spread * 1.5;
+        const rr = radius * (0.42 + (i % 2) * 0.2);
+        const x = apex.x + Math.sin(a) * rr, y = apex.y + Math.cos(a) * rr;
+        if (x < W * 0.52 || y > H - 30) return;  // keep clear of the headline and the cards
+        const glow = Math.max(0, 1 - Math.abs(a - sweep) * 2.2);
+        ctx.fillStyle = `rgba(214, 217, 245, ${0.35 + glow * 0.5})`;
+        ctx.fillText(label, x + 8, y - 6);
+        ctx.fillStyle = `rgba(124, 240, 172, ${0.5 + glow * 0.5})`;
+        ctx.beginPath(); ctx.arc(x, y, 2.5, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+  }
+
+  function frame(t) {
+    if (!running) return;
+    if (t - last > 33) { draw(t); last = t; }  // about 30 frames a second is plenty
+    raf = requestAnimationFrame(frame);
+  }
+  function start() {
+    if (running || reducedMotion.matches) return;
+    running = true; raf = requestAnimationFrame(frame);
+  }
+  function stop() { running = false; cancelAnimationFrame(raf); }
+
+  layout(); draw(0);
+  const watcher = new IntersectionObserver(([en]) => (en.isIntersecting ? start() : stop()));
+  watcher.observe(canvas);
+  document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+  reducedMotion.addEventListener("change", () => { stop(); draw(0); if (!reducedMotion.matches) start(); });
+  let resizeTimer;
+  window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { layout(); draw(last); }, 120); });
+});
