@@ -55,3 +55,26 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   if (year) year.textContent = new Date().getFullYear();
 })();
 
+/* Timeline */
+const list = $("#tl-list");
+SCANS.forEach((scan) => {
+  const li = document.createElement("li");
+  li.className = "tl-item";
+  li.dataset.id = scan.id;
+  li.id = `scan-${scan.id}`;
+  const tag = scan.routine
+    ? '<span class="tl-tag">For all mothers</span>'
+    : '<span class="tl-tag advised">If advised</span>';
+  const marks = scan.dots
+    ? scan.dots.map((d) => `<span class="tl-dot" style="--s:${d}"></span>`).join("")
+    : `<span class="tl-bar${scan.routine ? "" : " advised"}${scan.open ? " open" : ""}" style="--s:${scan.s};--e:${scan.e}"></span>`;
+  li.innerHTML = `
+    <div class="tl-info">
+      <div class="tl-name">${scan.name} ${tag}</div>
+      <div class="tl-win">${scan.win}</div>
+      <p class="tl-purpose">${scan.purpose}</p>
+    </div>
+    <div class="tl-track" aria-hidden="true">${marks}</div>`;
+  list.appendChild(li);
+});
+
