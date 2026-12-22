@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Book a scan | Sri Scans, Kovilambakkam</title>
   <meta name="description" content="Book an ultrasound scan at Sri Scans, Kovilambakkam. Send your request on WhatsApp and we&#x27;ll confirm a time. Address and directions.">
-  <meta name="theme-color" content="#2B3192">
+  <meta name="theme-color" content="#457A2F">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://sriscans.in/book.html">
   <meta property="og:type" content="website">
@@ -19,10 +19,8 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="header.css">
-  <link rel="stylesheet" href="sections.css">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..700&family=Hind+Madurai:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=4e8a0cd8">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -64,8 +62,8 @@
         </div>
 
         <div class="hdr-actions">
-          <a class="pill pill-outline js-phone-link" href="book.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="js-phone-text">Call us</span></a>
-          <a class="pill pill-green js-wa-link" href="book.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21l1.7-5.1A8.5 8.5 0 1 1 8.2 19.4z"/><path d="M9 10c.4 1.8 2.2 3.6 4 4l1.2-1.2 2 1-.4 1.4c-3.2.4-7.4-3.8-7-7l1.4-.4 1 2z"/></svg>WhatsApp</a>
+          <a class="btn btn-ghost js-phone-link" href="book.html"><span class="js-phone-text">Call us</span></a>
+          <a class="btn btn-green js-wa-link" href="book.html">WhatsApp</a>
         </div>
 
         <button class="icon-btn search-toggle" type="button" aria-label="Search scans" aria-expanded="false" aria-controls="search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
@@ -83,7 +81,7 @@
             <button class="menu-link" type="button" aria-expanded="false" aria-controls="drop-preg" data-spy="journey">Pregnancy scans<svg class="chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
             <div class="drop drop-mega" id="drop-preg">
               <div class="drop-col">
-                <p class="drop-h">Recommended for all mothers</p>
+                <p class="drop-h">For all mothers</p>
                 <ul class="drop-scans" data-routine="true"></ul>
               </div>
               <div class="drop-col">
@@ -91,8 +89,7 @@
                 <ul class="drop-scans" data-routine="false"></ul>
               </div>
               <a class="drop-cta" href="index.html#journey">
-                <strong>Not sure which scan is next?</strong>
-                <span>Find your scans by week of pregnancy</span>
+                See all pregnancy scans, week by week
               </a>
             </div>
           </li>
@@ -118,21 +115,14 @@
   </header>
 
   <main id="main">
-    <section class="page-hero" aria-labelledby="page-title">
-      <canvas class="scan-field scan-field-soft" aria-hidden="true"></canvas>
-      <div class="wrap page-hero-inner">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Book a scan</span></nav>
+    <section class="page-head on-colour" aria-labelledby="page-title">
+      <div class="wrap">
         <h1 id="page-title">Book a scan</h1>
-        <p class="lede">Choose your scan and a preferred date. Your request goes to us on WhatsApp, and we'll confirm a time with you.</p>
-        <ol class="steps">
-          <li><strong>Fill in the form</strong><span>Your name, number and the scan you need</span></li>
-          <li><strong>Send it on WhatsApp</strong><span>WhatsApp opens with your request written. Press Send.</span></li>
-          <li><strong>We confirm your time</strong><span>We reply on WhatsApp with your appointment</span></li>
-        </ol>
+        <p>Fill this in and WhatsApp opens with your request already written. Press Send there, and we'll reply with a time.</p>
       </div>
     </section>
 
-    <section class="book" id="book" aria-labelledby="book-title">
+    <section class="section" id="book" aria-labelledby="book-title">
       <div class="wrap book-grid">
         <div class="book-form-wrap">
           <h2 id="book-title">Your details</h2>
@@ -215,54 +205,23 @@
         </div>
 
         <aside class="visit" id="visit" aria-labelledby="visit-title">
-          <h2 id="visit-title">Visit us</h2>
+          <h2 id="visit-title">Finding us</h2>
           <address>
-            <strong>Sri Scans</strong><br>
             152, Madipakkam – Medavakkam Main Road<br>
-            Kovilambakkam (behind Perfect Stay)<br>
-            Chennai 600129
+            Kovilambakkam, Chennai 600129<br>
+            We're behind Perfect Stay.
           </address>
           <ul class="visit-actions">
-            <li><a class="js-phone-link" href="book.html">
-              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
-              <span class="js-phone-text">Call us</span></a></li>
-            <li><a class="js-wa-link" href="book.html">
-              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21l1.7-5.1A8.5 8.5 0 1 1 8.2 19.4z"/><path d="M9 10c.4 1.8 2.2 3.6 4 4l1.2-1.2 2 1-.4 1.4c-3.2.4-7.4-3.8-7-7l1.4-.4 1 2z"/></svg>
-              WhatsApp</a></li>
-            <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=12.9417286,80.1829222" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
-              Get directions</a></li>
+            <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=12.9417286,80.1829222" target="_blank" rel="noopener">Get directions</a></li>
+            <li><a href="https://maps.app.goo.gl/fVUqHDajroWioxgKA" target="_blank" rel="noopener">See Sri Scans on Google Maps</a></li>
           </ul>
-          <a class="map-card" href="https://maps.app.goo.gl/fVUqHDajroWioxgKA" target="_blank" rel="noopener">
-            <svg class="map-art" aria-hidden="true" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
-              <rect width="320" height="200" fill="#3A40A3"/>
-              <path d="M-10 150 C 80 120, 140 170, 330 90" stroke="#565CC0" stroke-width="18" fill="none"/>
-              <path d="M110 -10 L 150 210" stroke="#4C52B6" stroke-width="10"/>
-              <path d="M-10 60 L 330 40" stroke="#4C52B6" stroke-width="6"/>
-              <path d="M230 -10 L 210 210" stroke="#4C52B6" stroke-width="6"/>
-              <g transform="translate(160 96)">
-                <circle r="44" fill="none" stroke="#7CF0AC" stroke-opacity=".25" stroke-width="2"/>
-                <circle r="26" fill="none" stroke="#7CF0AC" stroke-opacity=".45" stroke-width="2"/>
-                <path d="M0 14 C -14 -2 -14 -4 -14 -10 a14 14 0 0 1 28 0 c0 6 0 8 -14 24z" fill="#FFFFFF" transform="translate(0 -10)"/>
-                <circle cy="-20" r="5" fill="#2B3192"/>
-              </g>
-            </svg>
-            <span class="map-label">Open in Google Maps</span>
-          </a>
-          <p class="visit-note">Scans are by appointment. Call or message us to choose a time.</p>
+          <h2>What to bring</h2>
+          <ul class="bring">
+            <li>Your doctor's prescription or referral, if you have one.</li>
+            <li>Reports from earlier scans, so we can compare.</li>
+          </ul>
+          <p class="notice">We do not tell parents the sex of the baby. It is prohibited and punishable under the PC&amp;PNDT Act, 1994.</p>
         </aside>
-      </div>
-    </section>
-
-    <section class="prep" aria-labelledby="prep-title">
-      <div class="wrap prep-grid">
-        <h2 id="prep-title">Before your visit</h2>
-        <ul class="prep-list">
-          <li><strong>Bring your prescription</strong><span>Your doctor's referral or prescription, if you have one.</span></li>
-          <li><strong>Bring earlier reports</strong><span>Previous scan reports help us compare and track changes.</span></li>
-          <li class="prep-notice"><strong>Sex determination is not done</strong><span>Determining the sex of a foetus is prohibited and punishable under the PC&amp;PNDT Act, 1994.</span></li>
-          <li><strong>Not sure which scan?</strong><span>Choose “Not sure, need advice” in the form and we'll guide you. You can also <a href="index.html#journey">check scans by week</a>.</span></li>
-        </ul>
       </div>
     </section>
   </main>
@@ -271,8 +230,6 @@
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <span class="footer-logo"><img src="assets/logo.png" alt="Sri Scans" width="552" height="140" loading="lazy"></span>
-        <p>Advanced ultrasonography: fetal and women's imaging, general radiology, 3D/4D and colour Doppler. Serving Kovilambakkam and nearby areas since 2016.</p>
-        <a class="btn btn-light" href="book.html">Book a scan</a>
       </div>
       <nav aria-label="Scans">
         <h2 class="footer-h">Scans</h2>
@@ -301,7 +258,7 @@
       </div>
     </div>
     <div class="wrap footer-notice">
-      <p><strong>Prenatal sex determination is not done at Sri Scans.</strong> It is prohibited and punishable under the PC&amp;PNDT Act, 1994.</p>
+      <p>Prenatal sex determination is not done at Sri Scans. It is prohibited and punishable under the PC&amp;PNDT Act, 1994.</p>
     </div>
     <div class="wrap footer-base">
       <p>© <span id="year">2026</span> Sri Scans, Kovilambakkam, Chennai. Information on this website is general guidance, not medical advice.</p>
@@ -343,21 +300,19 @@
       </nav>
       <div class="drawer-actions">
         <a class="btn btn-primary btn-lg btn-block" href="book.html">Book a scan</a>
-        <a class="btn btn-ghost btn-lg btn-block js-phone-link" href="book.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="js-phone-text">Call us</span></a>
+        <a class="btn btn-ghost btn-lg btn-block js-phone-link" href="book.html"><span class="js-phone-text">Call us</span></a>
       </div>
     </div>
   </div>
 
   <!-- Mobile action bar -->
   <div class="action-bar" aria-label="Quick actions">
-    <a class="js-phone-link" href="book.html">
-      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
-    <a class="js-wa-link" href="book.html">
-      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21l1.7-5.1A8.5 8.5 0 1 1 8.2 19.4z"/><path d="M9 10c.4 1.8 2.2 3.6 4 4l1.2-1.2 2 1-.4 1.4c-3.2.4-7.4-3.8-7-7l1.4-.4 1 2z"/></svg>WhatsApp</a>
+    <a class="js-phone-link" href="book.html">Call</a>
+    <a class="js-wa-link" href="book.html">WhatsApp</a>
     <a class="bar-book" href="book.html">Book a scan</a>
   </div>
 
-  <script type="application/json" id="site-services">[{"id": "obstetric", "title": "Obstetric scans", "illus": "pregnancy", "blurb": "Every stage of pregnancy, from the first dating scan to growth checks before delivery.", "items": ["Dating scan", "NT scan with first trimester combined screening", "Detailed second trimester fetal anatomy scan", "Fetal echocardiography", "Ultrasound for twin pregnancies", "Interval fetal growth assessment", "Fetal biophysical profile", "Obstetric Doppler studies", "NIPT and quadruple screening, with scan"]}, {"id": "fertility", "title": "Fertility imaging", "illus": "fertility", "blurb": "Scans that support fertility treatment and planning, including 3D imaging of the uterus.", "items": ["Follicular studies", "Antral follicle count", "3D uterus scan for anomalies", "Ovarian stromal volume and flow studies", "Endometrial flow studies"]}, {"id": "women", "title": "Women's imaging", "illus": "women", "blurb": "Pelvic and breast ultrasound, with 3D mapping of fibroids.", "items": ["Pelvic scan and transvaginal sonography", "3D fibroid mapping", "Sonomammogram (breast ultrasound)"]}, {"id": "doppler", "title": "Doppler studies", "illus": "doppler", "blurb": "Colour Doppler to see blood flow in arteries, veins and organs.", "items": ["Peripheral arterial and venous Doppler", "Renal Doppler", "Portal Doppler", "Transplant kidney Doppler"]}, {"id": "highfreq", "title": "High-frequency scans", "illus": "highfreq", "blurb": "Detailed scans of structures close to the skin.", "items": ["Thyroid and neck", "Breast", "Salivary glands", "Superficial swellings"]}, {"id": "general", "title": "General and paediatric", "illus": "general", "blurb": "Abdominal ultrasound for adults, and gentle scans for babies and children.", "items": ["Ultrasound abdomen", "Paediatric scans", "Neurosonography for infants"]}]</script>
-  <script src="app.js" defer></script>
+  <script type="application/json" id="site-services">[{"id": "obstetric", "title": "Obstetric scans", "blurb": "Every stage of pregnancy, from the first dating scan to growth checks before delivery.", "items": ["Dating scan", "NT scan with first trimester combined screening", "Detailed second trimester fetal anatomy scan", "Fetal echocardiography", "Ultrasound for twin pregnancies", "Interval fetal growth assessment", "Fetal biophysical profile", "Obstetric Doppler studies", "NIPT and quadruple screening, with scan"]}, {"id": "fertility", "title": "Fertility imaging", "blurb": "Scans that support fertility treatment and planning, including 3D imaging of the uterus.", "items": ["Follicular studies", "Antral follicle count", "3D uterus scan for anomalies", "Ovarian stromal volume and flow studies", "Endometrial flow studies"]}, {"id": "women", "title": "Women's imaging", "blurb": "Pelvic and breast ultrasound, with 3D mapping of fibroids.", "items": ["Pelvic scan and transvaginal sonography", "3D fibroid mapping", "Sonomammogram (breast ultrasound)"]}, {"id": "doppler", "title": "Doppler studies", "blurb": "Colour Doppler to see blood flow in arteries, veins and organs.", "items": ["Peripheral arterial and venous Doppler", "Renal Doppler", "Portal Doppler", "Transplant kidney Doppler"]}, {"id": "highfreq", "title": "High-frequency scans", "blurb": "Detailed scans of structures close to the skin.", "items": ["Thyroid and neck", "Breast", "Salivary glands", "Superficial swellings"]}, {"id": "general", "title": "General and paediatric", "blurb": "Abdominal ultrasound for adults, and gentle scans for babies and children.", "items": ["Ultrasound abdomen", "Paediatric scans", "Neurosonography for infants"]}]</script>
+  <script src="app.js?v=0846d9f0" defer></script>
 </body>
 </html>

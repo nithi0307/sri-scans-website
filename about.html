@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About us | Sri Scans, Kovilambakkam</title>
   <meta name="description" content="Sri Scans was founded in 2016 by Dr. T.A. Arivumani and Dr. T. Sripriya. Meet our FMF (UK) certified radiologist and see our accreditations.">
-  <meta name="theme-color" content="#2B3192">
+  <meta name="theme-color" content="#457A2F">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://sriscans.in/about.html">
   <meta property="og:type" content="website">
@@ -19,10 +19,8 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="header.css">
-  <link rel="stylesheet" href="sections.css">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..700&family=Hind+Madurai:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=4e8a0cd8">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -64,8 +62,8 @@
         </div>
 
         <div class="hdr-actions">
-          <a class="pill pill-outline js-phone-link" href="book.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="js-phone-text">Call us</span></a>
-          <a class="pill pill-green js-wa-link" href="book.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21l1.7-5.1A8.5 8.5 0 1 1 8.2 19.4z"/><path d="M9 10c.4 1.8 2.2 3.6 4 4l1.2-1.2 2 1-.4 1.4c-3.2.4-7.4-3.8-7-7l1.4-.4 1 2z"/></svg>WhatsApp</a>
+          <a class="btn btn-ghost js-phone-link" href="book.html"><span class="js-phone-text">Call us</span></a>
+          <a class="btn btn-green js-wa-link" href="book.html">WhatsApp</a>
         </div>
 
         <button class="icon-btn search-toggle" type="button" aria-label="Search scans" aria-expanded="false" aria-controls="search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
@@ -83,7 +81,7 @@
             <button class="menu-link" type="button" aria-expanded="false" aria-controls="drop-preg" data-spy="journey">Pregnancy scans<svg class="chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
             <div class="drop drop-mega" id="drop-preg">
               <div class="drop-col">
-                <p class="drop-h">Recommended for all mothers</p>
+                <p class="drop-h">For all mothers</p>
                 <ul class="drop-scans" data-routine="true"></ul>
               </div>
               <div class="drop-col">
@@ -91,8 +89,7 @@
                 <ul class="drop-scans" data-routine="false"></ul>
               </div>
               <a class="drop-cta" href="index.html#journey">
-                <strong>Not sure which scan is next?</strong>
-                <span>Find your scans by week of pregnancy</span>
+                See all pregnancy scans, week by week
               </a>
             </div>
           </li>
@@ -118,107 +115,48 @@
   </header>
 
   <main id="main">
-    <section class="page-hero" aria-labelledby="page-title">
-      <canvas class="scan-field scan-field-soft" aria-hidden="true"></canvas>
-      <div class="wrap page-hero-inner">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">About us</span></nav>
-        <h1 id="page-title">About Sri Scans</h1>
-        <p class="lede">A doctor-founded ultrasound clinic in Kovilambakkam, Chennai, focused on fetal and women's imaging since 2016.</p>
+    <section class="page-head on-colour" aria-labelledby="page-title">
+      <div class="wrap">
+        <h1 id="page-title">Two doctors opened Sri Scans in 2016</h1>
       </div>
     </section>
 
-    <section class="story" aria-labelledby="story-title">
-      <div class="wrap story-grid">
-        <div class="story-copy">
-          <h2 id="story-title">Our story</h2>
-          <p>Sri Scans was founded by Dr. T.A. Arivumani, MBBS, DNB, and Dr. T. Sripriya, DMRD, DNB, PhD. The clinic began its journey on 18 March 2016, inaugurated by Prof. Dr. T.S. Swaminathan, MD, DMRD, FICR.</p>
-          <p>Prof. Swaminathan is the former Director of the Barnard Institute of Radiology at Rajiv Gandhi Government General Hospital, an Emeritus Professor, and former Head of Radiology at Dr. Kamakshi Institute of Medical Sciences and Research, Pallikaranai.</p>
-          <p>Our aim is simple: the best diagnostic ultrasound for families in our neighbourhood, from detailed pregnancy scans to fertility imaging, Doppler studies and high-frequency scans.</p>
-        </div>
-        <aside class="fact-card" aria-label="Clinic facts">
-          <dl>
-            <div><dt>Opened</dt><dd>18 March 2016</dd></div>
-            <div><dt>Founders</dt><dd>Dr. T.A. Arivumani and Dr. T. Sripriya</dd></div>
-            <div><dt>Specialities</dt><dd>Fetal and women's imaging, general radiology, 3D/4D and colour Doppler</dd></div>
-            <div><dt>Where</dt><dd>152, Madipakkam – Medavakkam Main Road, Kovilambakkam, Chennai 600129</dd></div>
-          </dl>
-          <a class="btn btn-dark" href="book.html">Book a scan</a>
-        </aside>
-      </div>
-    </section>
-
-    <section class="creds" id="credentials" aria-label="Credentials">
-      <div class="wrap creds-grid">
-        <div class="cred">
-          <strong>Fetal Medicine Foundation, UK</strong>
-          <span>Certified for NT scan, fetal anatomy scan, preeclampsia screening, obstetric Doppler and cervical assessment</span>
-        </div>
-        <div class="cred">
-          <strong>PhD in fetal echocardiography</strong>
-          <span>Research degree from MAHER, alongside DMRD and DNB in radiology</span>
-        </div>
-        <div class="cred">
-          <strong>Breast Imaging Society of India</strong>
-          <span>Completed the society's mentorship and training programme</span>
-        </div>
-        <div class="cred">
-          <strong>Open since 18 March 2016</strong>
-          <span>Inaugurated by Prof. Dr. T.S. Swaminathan, former Director, Barnard Institute of Radiology</span>
+    <section class="section" aria-labelledby="story-title">
+      <div class="wrap story">
+        <h2 id="story-title">How it started</h2>
+        <div class="prose">
+          <p>Dr. T.A. Arivumani, MBBS, DNB, and Dr. T. Sripriya, DMRD, DNB, PhD, opened the clinic in Kovilambakkam on 18 March 2016.</p>
+          <p>Prof. Dr. T.S. Swaminathan inaugurated it. He is a former Director of the Barnard Institute of Radiology at Rajiv Gandhi Government General Hospital, where Dr. Sripriya trained, and a former Head of Radiology at Dr. Kamakshi Institute of Medical Sciences and Research.</p>
+          <p>We scan mothers from the first weeks of pregnancy until delivery. We also do fertility imaging, Doppler studies, 3D scans of the uterus, and detailed scans of the thyroid, breast and neck.</p>
         </div>
       </div>
     </section>
 
-    <section class="doctor" id="doctor" aria-labelledby="doctor-title">
-      <div class="wrap doctor-grid">
-        <figure class="doctor-portrait">
-          <!-- Replace with assets/dr-sripriya.jpg when available -->
-          <div class="portrait-placeholder" role="img" aria-label="Portrait of Dr. Sripriya T">
-            <span>ST</span>
-          </div>
-          <figcaption>Dr. Sripriya Thiruvengadathan<br><span>DMRD, DNB, PhD</span></figcaption>
-        </figure>
-
-        <div class="doctor-body">
-          <h2 id="doctor-title">Meet your radiologist</h2>
-          <p class="doctor-lede">Dr. Sripriya T's special interests are women's imaging, infertility imaging and fetal imaging. She speaks regularly at state and national radiology conferences.</p>
-
-          <div class="doctor-cols">
-            <div>
-              <h3>Training</h3>
-              <ol class="edu">
-                <li><strong>MBBS</strong> Thanjavur Medical College</li>
-                <li><strong>DMRD and DNB</strong> Barnard Institute of Radiology, Rajiv Gandhi Government General Hospital, Chennai</li>
-                <li><strong>PhD</strong> Fetal echocardiography, MAHER</li>
-              </ol>
-            </div>
-            <div>
-              <h3>Contributions</h3>
-              <ul class="ticks">
-                <li>Wrote the chapter “3D USG in gynaecology” in the IRIA Comprehensive Textbook of Clinical Radiology</li>
-                <li>Contributed teaching modules to the Radnexa learning platform</li>
-                <li>Papers and posters at national and international conferences, with published case reports</li>
-                <li>Second prize for a rare case of leiomyosarcoma of the superior vena cava</li>
-              </ul>
-            </div>
-          </div>
-
-          <p class="memberships"><strong>Life member:</strong> Indian Medical Association, Indian Radiology &amp; Imaging Association, Society of Fetal Medicine, Breast Imaging Society of India.</p>
-
-          <p class="cofounder">Sri Scans was founded by Dr. T.A. Arivumani, MBBS, DNB, and Dr. T. Sripriya.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta-band" aria-labelledby="cta-title">
-      <div class="wrap cta-inner">
-        <div>
-          <h2 id="cta-title">Ready to book your scan?</h2>
-          <p>Send your request on WhatsApp in under a minute, or call us to choose a time.</p>
-        </div>
-        <div class="cta-actions">
-          <a class="btn btn-light btn-lg" href="book.html">Book a scan</a>
-          <a class="btn btn-outline-light btn-lg js-phone-link" href="book.html"><span class="js-phone-text">Call us</span></a>
-        </div>
+    <section class="section section-blue" id="doctor" aria-labelledby="doctor-title">
+      <div class="wrap">
+        <h2 class="person-name" id="doctor-title">Dr. Sripriya Thiruvengadathan</h2>
+        <p class="person-quals">Radiologist. DMRD, DNB, PhD</p>
+        <dl class="cv">
+          <div><dt>Training</dt><dd><ul>
+            <li>MBBS, Thanjavur Medical College</li>
+            <li>DMRD and DNB, Barnard Institute of Radiology, Rajiv Gandhi Government General Hospital, Chennai</li>
+            <li>PhD in fetal echocardiography, MAHER</li>
+          </ul></dd></div>
+          <div id="credentials"><dt>Certified by the Fetal Medicine Foundation, UK</dt><dd>NT scan, fetal anatomy scan, preeclampsia screening, obstetric Doppler, and cervical assessment to predict preterm labour</dd></div>
+          <div><dt>Breast imaging</dt><dd>Mentorship and training programmes of the Breast Imaging Society of India</dd></div>
+          <div><dt>Special interests</dt><dd>Women's imaging, infertility imaging and fetal imaging</dd></div>
+          <div><dt>Writing and teaching</dt><dd><ul>
+            <li>“3D USG in gynaecology”, a chapter in the IRIA Comprehensive Textbook of Clinical Radiology</li>
+            <li>Teaching modules for the Radnexa learning platform</li>
+            <li>Papers and posters at national and international conferences, and published case reports</li>
+            <li>Lectures at state and national radiology conferences</li>
+          </ul></dd></div>
+          <div><dt>Prizes</dt><dd><ul>
+            <li>Second prize for presenting a rare case, leiomyosarcoma of the superior vena cava</li>
+            <li>Third prize, neuroanatomy quiz, Nanavati refresher course, May 2010</li>
+          </ul></dd></div>
+          <div><dt>Life member</dt><dd>Indian Medical Association, Indian Radiology &amp; Imaging Association, Society of Fetal Medicine, Breast Imaging Society of India</dd></div>
+        </dl>
       </div>
     </section>
   </main>
@@ -227,8 +165,6 @@
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <span class="footer-logo"><img src="assets/logo.png" alt="Sri Scans" width="552" height="140" loading="lazy"></span>
-        <p>Advanced ultrasonography: fetal and women's imaging, general radiology, 3D/4D and colour Doppler. Serving Kovilambakkam and nearby areas since 2016.</p>
-        <a class="btn btn-light" href="book.html">Book a scan</a>
       </div>
       <nav aria-label="Scans">
         <h2 class="footer-h">Scans</h2>
@@ -257,7 +193,7 @@
       </div>
     </div>
     <div class="wrap footer-notice">
-      <p><strong>Prenatal sex determination is not done at Sri Scans.</strong> It is prohibited and punishable under the PC&amp;PNDT Act, 1994.</p>
+      <p>Prenatal sex determination is not done at Sri Scans. It is prohibited and punishable under the PC&amp;PNDT Act, 1994.</p>
     </div>
     <div class="wrap footer-base">
       <p>© <span id="year">2026</span> Sri Scans, Kovilambakkam, Chennai. Information on this website is general guidance, not medical advice.</p>
@@ -299,21 +235,19 @@
       </nav>
       <div class="drawer-actions">
         <a class="btn btn-primary btn-lg btn-block" href="book.html">Book a scan</a>
-        <a class="btn btn-ghost btn-lg btn-block js-phone-link" href="book.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="js-phone-text">Call us</span></a>
+        <a class="btn btn-ghost btn-lg btn-block js-phone-link" href="book.html"><span class="js-phone-text">Call us</span></a>
       </div>
     </div>
   </div>
 
   <!-- Mobile action bar -->
   <div class="action-bar" aria-label="Quick actions">
-    <a class="js-phone-link" href="book.html">
-      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
-    <a class="js-wa-link" href="book.html">
-      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21l1.7-5.1A8.5 8.5 0 1 1 8.2 19.4z"/><path d="M9 10c.4 1.8 2.2 3.6 4 4l1.2-1.2 2 1-.4 1.4c-3.2.4-7.4-3.8-7-7l1.4-.4 1 2z"/></svg>WhatsApp</a>
+    <a class="js-phone-link" href="book.html">Call</a>
+    <a class="js-wa-link" href="book.html">WhatsApp</a>
     <a class="bar-book" href="book.html">Book a scan</a>
   </div>
 
-  <script type="application/json" id="site-services">[{"id": "obstetric", "title": "Obstetric scans", "illus": "pregnancy", "blurb": "Every stage of pregnancy, from the first dating scan to growth checks before delivery.", "items": ["Dating scan", "NT scan with first trimester combined screening", "Detailed second trimester fetal anatomy scan", "Fetal echocardiography", "Ultrasound for twin pregnancies", "Interval fetal growth assessment", "Fetal biophysical profile", "Obstetric Doppler studies", "NIPT and quadruple screening, with scan"]}, {"id": "fertility", "title": "Fertility imaging", "illus": "fertility", "blurb": "Scans that support fertility treatment and planning, including 3D imaging of the uterus.", "items": ["Follicular studies", "Antral follicle count", "3D uterus scan for anomalies", "Ovarian stromal volume and flow studies", "Endometrial flow studies"]}, {"id": "women", "title": "Women's imaging", "illus": "women", "blurb": "Pelvic and breast ultrasound, with 3D mapping of fibroids.", "items": ["Pelvic scan and transvaginal sonography", "3D fibroid mapping", "Sonomammogram (breast ultrasound)"]}, {"id": "doppler", "title": "Doppler studies", "illus": "doppler", "blurb": "Colour Doppler to see blood flow in arteries, veins and organs.", "items": ["Peripheral arterial and venous Doppler", "Renal Doppler", "Portal Doppler", "Transplant kidney Doppler"]}, {"id": "highfreq", "title": "High-frequency scans", "illus": "highfreq", "blurb": "Detailed scans of structures close to the skin.", "items": ["Thyroid and neck", "Breast", "Salivary glands", "Superficial swellings"]}, {"id": "general", "title": "General and paediatric", "illus": "general", "blurb": "Abdominal ultrasound for adults, and gentle scans for babies and children.", "items": ["Ultrasound abdomen", "Paediatric scans", "Neurosonography for infants"]}]</script>
-  <script src="app.js" defer></script>
+  <script type="application/json" id="site-services">[{"id": "obstetric", "title": "Obstetric scans", "blurb": "Every stage of pregnancy, from the first dating scan to growth checks before delivery.", "items": ["Dating scan", "NT scan with first trimester combined screening", "Detailed second trimester fetal anatomy scan", "Fetal echocardiography", "Ultrasound for twin pregnancies", "Interval fetal growth assessment", "Fetal biophysical profile", "Obstetric Doppler studies", "NIPT and quadruple screening, with scan"]}, {"id": "fertility", "title": "Fertility imaging", "blurb": "Scans that support fertility treatment and planning, including 3D imaging of the uterus.", "items": ["Follicular studies", "Antral follicle count", "3D uterus scan for anomalies", "Ovarian stromal volume and flow studies", "Endometrial flow studies"]}, {"id": "women", "title": "Women's imaging", "blurb": "Pelvic and breast ultrasound, with 3D mapping of fibroids.", "items": ["Pelvic scan and transvaginal sonography", "3D fibroid mapping", "Sonomammogram (breast ultrasound)"]}, {"id": "doppler", "title": "Doppler studies", "blurb": "Colour Doppler to see blood flow in arteries, veins and organs.", "items": ["Peripheral arterial and venous Doppler", "Renal Doppler", "Portal Doppler", "Transplant kidney Doppler"]}, {"id": "highfreq", "title": "High-frequency scans", "blurb": "Detailed scans of structures close to the skin.", "items": ["Thyroid and neck", "Breast", "Salivary glands", "Superficial swellings"]}, {"id": "general", "title": "General and paediatric", "blurb": "Abdominal ultrasound for adults, and gentle scans for babies and children.", "items": ["Ultrasound abdomen", "Paediatric scans", "Neurosonography for infants"]}]</script>
+  <script src="app.js?v=0846d9f0" defer></script>
 </body>
 </html>

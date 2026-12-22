@@ -9,11 +9,11 @@ Website for **Sri Scans**, a fetal and women's ultrasound clinic in Kovilambakka
 
 | Page | What's on it |
 |---|---|
-| `index.html` (Home) | Live ultrasound "scan field" hero with the pregnancy week finder, illustrated scan cards, stats, pregnancy scan timeline, sideways service cards, radiologist teaser, common questions |
-| `about.html` | Clinic story, accreditations, full radiologist profile |
-| `book.html` | Booking steps, WhatsApp booking form (pre-filled from "Book this scan" links), address and directions, what to bring |
+| `index.html` (Home) | The 40-week ruler (drag it to see which scan is due), the pregnancy scan chart, every service, the radiologist, common questions, directions |
+| `about.html` | How the clinic started, and the radiologist's full CV |
+| `book.html` | WhatsApp booking form (pre-filled from "Book this scan" links), directions, what to bring |
 
-Across all pages: two-row header with scan search (press `/`), dropdown menus, a floating nav bar on scroll, and a slide-in menu on phones.
+Across all pages: two-row header with scan search (press `/`), dropdown menus, a menu row that stays in view on scroll, and a slide-in menu on phones.
 
 ## How the pages are built
 
@@ -23,7 +23,7 @@ The three pages share one header, footer and service list, so they're assembled 
 |---|---|
 | `pages/` | The main content of each page |
 | `partials/` | Shared head, header and footer |
-| `fragments/` | Sections reused across pages (week finder, timeline, FAQ, doctor, booking form) |
+| `fragments/` | Sections reused across pages (week ruler, scan chart, FAQ, booking form) |
 | `services.json` | Service groups, used for the service cards and site-wide search |
 | `build.py` | Puts it all together |
 
@@ -43,10 +43,9 @@ python3 _src/build.py --preview ../preview-build
 
 | File | What it is |
 |---|---|
-| `styles.css` | Brand colours, type and core components |
-| `header.css` | Header, menus, search and mobile drawer |
-| `sections.css` | Page sections: hero, cards, stats, banners |
-| `app.js` | Week finder, timeline, search, menus, booking, scan-field animation |
+| `site.css` | All styles. The design idea, colours and fonts are explained at the top |
+| `styles.css`, `header.css`, `sections.css` | The previous design. No longer used, safe to delete |
+| `app.js` | Week finder, timeline, search, menus, booking |
 | `assets/` | Logo and browser-tab icon |
 | `404.html`, `robots.txt`, `sitemap.xml`, `_headers` | Hosting extras for sriscans.in |
 | `DOMAIN-SETUP.md` | How to buy sriscans.in and host the site on Netlify |
