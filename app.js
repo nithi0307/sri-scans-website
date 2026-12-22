@@ -596,7 +596,6 @@ $$(".scan-field").forEach((canvas) => {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const soft = canvas.classList.contains("scan-field-soft");
-  const READOUTS = soft ? [] : ["CRL 45.2 mm", "NT 1.4 mm", "FHR 152 bpm", "GA 11w 4d", "PI 1.08"];
   let dots = [], W = 0, H = 0, apex, radius, spread, running = false, raf = 0, last = 0;
 
   // A small seeded random, so the speckle looks the same on every visit
@@ -642,18 +641,18 @@ $$(".scan-field").forEach((canvas) => {
     const sweep = Math.sin(t / 2600) * spread * 0.92;  // the sonar line swings across the fan
     // the lit sector, like the image area of a scan screen
     const lit = ctx.createRadialGradient(apex.x, apex.y, radius * 0.1, apex.x, apex.y, radius);
-    lit.addColorStop(0, `rgba(80, 90, 200, ${soft ? 0.18 : 0.28})`);
-    lit.addColorStop(1, "rgba(80, 90, 200, 0)");
+    lit.addColorStop(0, `rgba(70, 112, 178, ${soft ? 0.18 : 0.28})`);
+    lit.addColorStop(1, "rgba(70, 112, 178, 0)");
     fanPath(radius); ctx.fillStyle = lit; ctx.fill();
     // sector edges
-    ctx.strokeStyle = `rgba(170, 178, 255, ${soft ? 0.12 : 0.22})`; ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(168, 194, 232, ${soft ? 0.12 : 0.22})`; ctx.lineWidth = 1;
     [-spread, spread].forEach((a) => {
       ctx.beginPath(); ctx.moveTo(apex.x, apex.y);
       ctx.lineTo(apex.x + Math.sin(a) * radius, apex.y + Math.cos(a) * radius); ctx.stroke();
     });
     // depth scale ticks along the left edge
     if (!soft) {
-      ctx.fillStyle = "rgba(170, 178, 255, 0.45)";
+      ctx.fillStyle = "rgba(168, 194, 232, 0.45)";
       for (let k = 1; k <= 9; k++) {
         const rr = radius * (k / 10), a = -spread - 0.04;
         ctx.fillRect(apex.x + Math.sin(a) * rr - 3, apex.y + Math.cos(a) * rr, k % 5 === 0 ? 8 : 5, 1.5);
@@ -662,30 +661,15 @@ $$(".scan-field").forEach((canvas) => {
     for (const d of dots) {
       const near = Math.max(0, 1 - Math.abs(d.a - sweep) * 5);
       const alpha = Math.min(1, d.b * (soft ? 0.7 : 1.1) + near * 0.6);
-      ctx.fillStyle = d.g || near > 0.6 ? `rgba(124, 240, 172, ${alpha})` : `rgba(170, 178, 255, ${alpha})`;
+      ctx.fillStyle = d.g || near > 0.6 ? `rgba(169, 217, 143, ${alpha})` : `rgba(168, 194, 232, ${alpha})`;
       ctx.fillRect(d.x, d.y, d.s, d.s);
     }
     // sweep line
     const grad = ctx.createLinearGradient(apex.x, apex.y, apex.x + Math.sin(sweep) * radius, apex.y + Math.cos(sweep) * radius);
-    grad.addColorStop(0, "rgba(124, 240, 172, 0)");
-    grad.addColorStop(1, `rgba(124, 240, 172, ${soft ? 0.18 : 0.35})`);
+    grad.addColorStop(0, "rgba(169, 217, 143, 0)");
+    grad.addColorStop(1, `rgba(169, 217, 143, ${soft ? 0.18 : 0.35})`);
     ctx.strokeStyle = grad; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(apex.x, apex.y); ctx.lineTo(apex.x + Math.sin(sweep) * radius, apex.y + Math.cos(sweep) * radius); ctx.stroke();
-    // floating readouts, like an ultrasound screen
-    if (READOUTS.length && W > 700) {
-      ctx.font = "500 12px Lexend, system-ui, sans-serif";
-      READOUTS.forEach((label, i) => {
-        const a = -spread * 0.75 + (i / (READOUTS.length - 1)) * spread * 1.5;
-        const rr = radius * (0.42 + (i % 2) * 0.2);
-        const x = apex.x + Math.sin(a) * rr, y = apex.y + Math.cos(a) * rr;
-        if (x < W * 0.52 || y > H - 30) return;  // keep clear of the headline and the cards
-        const glow = Math.max(0, 1 - Math.abs(a - sweep) * 2.2);
-        ctx.fillStyle = `rgba(214, 217, 245, ${0.35 + glow * 0.5})`;
-        ctx.fillText(label, x + 8, y - 6);
-        ctx.fillStyle = `rgba(124, 240, 172, ${0.5 + glow * 0.5})`;
-        ctx.beginPath(); ctx.arc(x, y, 2.5, 0, Math.PI * 2); ctx.fill();
-      });
-    }
   }
 
   function frame(t) {

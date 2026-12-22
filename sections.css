@@ -1,15 +1,16 @@
 /* Sri Scans — page sections (v2)
    VOICE   calm, clinical, confident: a specialist clinic, not a startup
    IDEA    the ultrasound screen: a dark field where a scan fan glows into view
-   PICTURE a live speckle fan with a slow sonar sweep in the hero; line drawings in scan fans on cards
+   PICTURE a live speckle fan with a slow sonar sweep in the hero; line drawings in scan fans on cards.
+           Flat colour throughout: no gradients, frosted glass or glow
    COLOUR  logo indigo for depth, logo green for light and signal, white for reading
    LAYOUT  dark hero → cards overlapping its edge → dark stats → light, airy sections → dark close */
 
 :root {
-  --night: #12164A;
-  --night-2: #1B1F63;
-  --glow: #7CF0AC;          /* sonar green, for light on dark */
-  --sky: #EEF4FC;           /* pale blue section wash */
+  --night: #102646;
+  --night-2: #17335F;
+  --glow: #A9D98F;          /* sonar green, for light on dark */
+  --sky: #EDF3F9;           /* pale blue section wash */
 }
 
 /* Buttons for dark grounds and quiet links */
@@ -32,19 +33,19 @@
 /* ---------- Hero: live scan field ---------- */
 .hero-dark {
   position: relative; overflow: hidden; isolation: isolate;
-  background: radial-gradient(120% 90% at 78% 18%, #2B3192 0%, var(--night-2) 42%, var(--night) 100%);
+  background: var(--night-2);
   color: var(--white);
   padding: clamp(56px, 7vw, 96px) 0 clamp(170px, 16vw, 210px);
 }
 .scan-field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
 .hero-dark::after {   /* soft floor so the overlapping cards sit on light */
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; z-index: -1;
-  background: linear-gradient(180deg, transparent, rgba(18, 22, 74, 0.6));
+  background: none;
 }
 .hero-dark-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
 .hero-dark .hero-place { font: 500 var(--fs-sm) var(--font-display); color: var(--glow); margin-bottom: var(--space-4); }
 .hero-dark h1 { color: var(--white); font-size: clamp(2.3rem, 1.4rem + 3.2vw, 3.7rem); max-width: 16ch; letter-spacing: -0.03em; }
-.hero-dark .lede { margin-top: var(--space-5); font-size: var(--fs-md); color: #D3D7F7; max-width: 50ch; line-height: 1.6; }
+.hero-dark .lede { margin-top: var(--space-5); font-size: var(--fs-md); color: #D5DFED; max-width: 50ch; line-height: 1.6; }
 .hero-ctas { margin-top: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .hero-dark .finder { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.6); border: 0; }
 
@@ -54,18 +55,17 @@
 .explore-row { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-3); }
 .explore-card {
   position: relative; display: block; height: 210px; border-radius: 18px; overflow: hidden; text-decoration: none;
-  background: linear-gradient(165deg, #3A41AE 0%, #2B3192 55%, #20246F 100%);
-  box-shadow: 0 24px 40px -24px rgba(18, 22, 74, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
-  transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out);
+  background: var(--indigo);
+  transition: background-color 160ms var(--ease-out);
 }
 .explore-card .illus { position: absolute; inset: 8px 8px 44px; width: calc(100% - 16px); height: calc(100% - 52px); }
 .explore-card span {
   position: absolute; left: 10px; right: 10px; bottom: 10px; padding: 0.55rem 0.8rem;
   font: 600 1rem var(--font-display); color: var(--white); text-align: center;
-  background: rgba(18, 22, 74, 0.55); backdrop-filter: blur(8px); border-radius: 12px;
+  background: var(--night); border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.16);
 }
-.explore-card:hover { transform: translateY(-6px); box-shadow: 0 32px 48px -24px rgba(18, 22, 74, 0.8), inset 0 0 0 1px rgba(124, 240, 172, 0.5); }
+.explore-card:hover { background: var(--night-2); }
 .explore-card:hover .ln { stroke: var(--glow); }
 
 /* Line illustrations in a scan fan */
@@ -79,24 +79,22 @@
 /* ---------- Stats band ---------- */
 .stats {
   margin-top: clamp(56px, 7vw, 96px);
-  background:
-    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.2px) 0 0 / 18px 18px,
-    linear-gradient(135deg, var(--night) 0%, var(--night-2) 100%);
-  color: #D3D7F7; padding: clamp(56px, 7vw, 96px) 0;
+  background: var(--night);
+  color: #D5DFED; padding: clamp(56px, 7vw, 96px) 0;
 }
 .stats-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
 .stats h2 { color: var(--white); }
 .stats-intro p { margin-top: var(--space-4); font-size: var(--fs-md); max-width: 46ch; }
 .stats-intro .text-link-light { margin-top: var(--space-4); }
 .stat-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-7); margin: 0; }
-.stat { border-left: 2px solid rgba(124, 240, 172, 0.5); padding-left: var(--space-5); }
+.stat { border-left: 2px solid rgba(169, 217, 143, 0.5); padding-left: var(--space-5); }
 .stat dt { font: 500 var(--fs-sm) var(--font-display); color: var(--glow); }
 .stat dd { margin: 0; }
 .stat strong { display: block; font: 600 clamp(2.4rem, 1.6rem + 2.4vw, 3.4rem)/1.05 var(--font-display); color: var(--white); letter-spacing: -0.03em; margin: 0.2rem 0 0.4rem; }
 .stat span { font-size: 0.98rem; line-height: 1.45; display: block; max-width: 30ch; }
 
 /* ---------- Journey: pale wash ---------- */
-.journey { background: linear-gradient(180deg, var(--sky) 0%, var(--white) 420px); }
+.journey { background: var(--white); }
 .journey .tl-axis { background: transparent; }
 
 /* ---------- Services: sideways cards ---------- */
@@ -121,9 +119,8 @@
 .svc-card {
   scroll-snap-align: start; display: flex; flex-direction: column; min-width: 0;
   background: var(--white); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
-  box-shadow: 0 20px 40px -32px rgba(27, 31, 99, 0.45);
 }
-.svc-art { height: 170px; padding: 10px 10px 0; background: linear-gradient(165deg, #3A41AE 0%, #2B3192 55%, #20246F 100%); }
+.svc-art { height: 170px; padding: 10px 10px 0; background: var(--indigo); }
 .svc-art .illus { width: 100%; height: 100%; }
 .svc-body { padding: var(--space-5) var(--space-5) var(--space-4); display: flex; flex-direction: column; flex: 1; }
 .svc-body h3 { font-size: var(--fs-lg); }
@@ -133,15 +130,14 @@
 .svc-body li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 7px; height: 7px; border-radius: 50%; border: 2px solid var(--green-logo); }
 
 /* ---------- Split: radiologist teaser ---------- */
-.split { padding: var(--space-9) 0; background: linear-gradient(180deg, var(--white) 0%, var(--sky) 100%); }
+.split { padding: var(--space-9) 0; background: var(--sky); }
 .split-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
 .split-visual { position: relative; }
-.split-visual .portrait-placeholder { aspect-ratio: 5 / 6; border-radius: 28px; box-shadow: 0 40px 70px -40px rgba(18, 22, 74, 0.7); }
+.split-visual .portrait-placeholder { aspect-ratio: 5 / 6; border-radius: 28px; }
 .split-visual .portrait-placeholder span { font-size: clamp(4rem, 8vw, 6.5rem); }
 .split-badge {
   position: absolute; left: clamp(-24px, -2vw, -12px); bottom: 28px; display: grid; gap: 2px;
-  padding: var(--space-4) var(--space-5); border-radius: 16px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px);
-  box-shadow: 0 20px 40px -20px rgba(18, 22, 74, 0.5); border: 1px solid var(--line);
+  padding: var(--space-4) var(--space-5); border-radius: 16px; background: var(--white); border: 1px solid var(--line);
 }
 .split-badge strong { font: 600 1.15rem var(--font-display); color: var(--indigo); }
 .split-badge span { font-size: 0.92rem; color: var(--ink-2); }
@@ -157,14 +153,14 @@
 
 /* ---------- Closing band ---------- */
 .cta-band {
-  position: relative; overflow: hidden; color: #D3D7F7; padding: clamp(56px, 7vw, 88px) 0;
-  background: linear-gradient(120deg, var(--night) 0%, var(--indigo) 100%);
+  position: relative; overflow: hidden; color: #D5DFED; padding: clamp(56px, 7vw, 88px) 0;
+  background: var(--indigo);
 }
 .cta-band::before, .cta-band::after {
   content: ""; position: absolute; border-radius: 50%; pointer-events: none;
   right: -120px; top: 50%; translate: 0 -50%;
 }
-.cta-band::before { width: 520px; height: 520px; border: 26px solid rgba(124, 240, 172, 0.1); }
+.cta-band::before { width: 520px; height: 520px; border: 26px solid rgba(169, 217, 143, 0.1); }
 .cta-band::after { width: 340px; height: 340px; border: 20px solid rgba(255, 255, 255, 0.06); right: -30px; }
 .cta-inner { position: relative; display: flex; justify-content: space-between; align-items: center; gap: var(--space-6); flex-wrap: wrap; }
 .cta-band h2 { color: var(--white); }
@@ -173,13 +169,13 @@
 
 /* ---------- Inner page hero ---------- */
 .page-hero {
-  position: relative; overflow: hidden; isolation: isolate; color: #D3D7F7;
-  background: radial-gradient(110% 120% at 85% 0%, #2B3192 0%, var(--night-2) 45%, var(--night) 100%);
+  position: relative; overflow: hidden; isolation: isolate; color: #D5DFED;
+  background: var(--night-2);
   padding: clamp(40px, 5vw, 72px) 0 clamp(48px, 6vw, 80px);
 }
 .page-hero h1 { color: var(--white); margin-top: var(--space-4); font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.3rem); letter-spacing: -0.03em; }
 .page-hero .lede { margin-top: var(--space-4); font-size: var(--fs-md); max-width: 56ch; line-height: 1.6; }
-.crumbs { display: flex; gap: var(--space-2); align-items: center; font: 500 var(--fs-sm) var(--font-display); color: #AEB3E8; }
+.crumbs { display: flex; gap: var(--space-2); align-items: center; font: 500 var(--fs-sm) var(--font-display); color: #B3C5DF; }
 .crumbs a { color: var(--glow); text-decoration: none; }
 .crumbs a:hover { text-decoration: underline; }
 
@@ -187,7 +183,7 @@
 .steps { list-style: none; counter-reset: step; margin-top: var(--space-7); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
 .steps li {
   counter-increment: step; position: relative; display: grid; gap: var(--space-1); padding: var(--space-5) var(--space-5) var(--space-5) 4.2rem;
-  border-radius: 16px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); backdrop-filter: blur(6px);
+  border-radius: 16px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14);
 }
 .steps li::before {
   content: counter(step); position: absolute; left: var(--space-5); top: var(--space-5);
@@ -207,7 +203,7 @@
 .fact-card div { display: grid; gap: 2px; padding-bottom: var(--space-4); border-bottom: 1px solid var(--line); }
 .fact-card dt { font: 500 var(--fs-sm) var(--font-display); color: var(--green); }
 .fact-card dd { margin: 0; color: var(--ink); line-height: 1.45; }
-.doctor { background: linear-gradient(180deg, var(--white) 0%, var(--sky) 100%); }
+.doctor { background: var(--sky); }
 
 /* ---------- Book page ---------- */
 .book { padding-top: var(--space-8); }
@@ -249,18 +245,17 @@
   .footer-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .explore-card, .explore-card:hover { transform: none; }
+  .explore-card, .explore-card:hover { background: var(--night-2); }
 }
 
 /* Hero finder as dark frosted glass, so the scan field glows through */
 .hero-dark .finder {
-  background: rgba(20, 24, 84, 0.5);
-  backdrop-filter: blur(4px) saturate(1.3); -webkit-backdrop-filter: blur(4px) saturate(1.3);
-  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  background: var(--night);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
   color: var(--white);
 }
 .hero-dark .finder-q, .hero-dark .finder-week { color: var(--white); }
-.hero-dark .finder-scale { color: #AEB3E8; }
+.hero-dark .finder-scale { color: #B3C5DF; }
 .hero-dark .finder-tri { color: var(--glow); }
 .hero-dark .week-range::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--glow) 0 var(--pct), rgba(255, 255, 255, 0.18) var(--pct) 100%); }
 .hero-dark .week-range::-moz-range-track { background: rgba(255, 255, 255, 0.18); }
@@ -274,10 +269,9 @@
 .hero-dark .due-book { background: var(--indigo); color: var(--white); }
 .hero-dark .due-book:hover { background: var(--night); }
 .hero-dark .next { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12); }
-.hero-dark .next-label, .hero-dark .next span.win { color: #AEB3E8; }
+.hero-dark .next-label, .hero-dark .next span.win { color: #B3C5DF; }
 .hero-dark .next strong { color: var(--white); }
-.hero-dark .finder-note { color: #AEB3E8; }
-@supports not (backdrop-filter: blur(1px)) { .hero-dark .finder { background: rgba(20, 24, 84, 0.88); } }
+.hero-dark .finder-note { color: #B3C5DF; }
 
 /* Footer fixes: keep button colours, even link sizes */
 .site-footer .btn-light { color: var(--indigo); }
@@ -312,11 +306,26 @@
 
 /* Footer notice and legal links */
 .footer-notice { margin-top: var(--space-7); padding: var(--space-4) var(--space-5); border-radius: 12px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); }
-.footer-notice p { font-size: 0.95rem; color: #D3D7F7; }
+.footer-notice p { font-size: 0.95rem; color: #D5DFED; }
 .footer-notice strong { color: var(--white); }
 .footer-base { display: flex; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; margin-top: var(--space-5); }
 .footer-legal { list-style: none; display: flex; gap: var(--space-5); margin: 0; }
-.footer-legal a { font-size: 0.9rem; color: #D3D7F7; }
+.footer-legal a { font-size: 0.9rem; color: #D5DFED; }
 .footer-legal a[aria-current="page"] { color: var(--glow); }
 @media (max-width: 960px) { .prep-list { grid-template-columns: minmax(0, 1fr); } }
 .site-footer .footer-legal { display: flex; gap: var(--space-5); }
+
+/* Credentials in words, not giant numbers */
+.stat dt { font-size: 1.35rem; font-weight: 600; line-height: 1.2; color: var(--white); }
+.stat dd { margin-top: 0.4rem; line-height: 1.5; }
+
+/* Until there is a photo of the doctor: the clinic's sign, not initials */
+.portrait-placeholder { background: var(--white); border: 1px solid var(--line); }
+.portrait-placeholder img { width: 72%; height: auto; }
+.split-visual .portrait-placeholder { aspect-ratio: 4 / 3; border-radius: 12px; }
+.doctor-portrait .portrait-placeholder { aspect-ratio: 4 / 3; border-radius: 12px; }
+
+/* Only the section in view is underlined in the menu */
+.menu:has(.is-active) .menu-link[aria-current="page"]:not(.is-active)::after { transform: scaleX(0); }
+.doctor-portrait .portrait-placeholder img { aspect-ratio: auto; object-fit: contain; border-radius: 0; }
+.tl-item.is-now .tl-win { color: #06692F; }
