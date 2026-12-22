@@ -2,6 +2,7 @@
   {
     "id": "obstetric",
     "title": "Obstetric scans",
+    "illus": "pregnancy",
     "blurb": "Every stage of pregnancy, from the first dating scan to growth checks before delivery.",
     "items": [
       "Dating scan",
@@ -18,6 +19,7 @@
   {
     "id": "fertility",
     "title": "Fertility imaging",
+    "illus": "fertility",
     "blurb": "Scans that support fertility treatment and planning, including 3D imaging of the uterus.",
     "items": [
       "Follicular studies",
@@ -30,6 +32,7 @@
   {
     "id": "women",
     "title": "Women's imaging",
+    "illus": "women",
     "blurb": "Pelvic and breast ultrasound, with 3D mapping of fibroids.",
     "items": [
       "Pelvic scan and transvaginal sonography",
@@ -40,6 +43,7 @@
   {
     "id": "doppler",
     "title": "Doppler studies",
+    "illus": "doppler",
     "blurb": "Colour Doppler to see blood flow in arteries, veins and organs.",
     "items": [
       "Peripheral arterial and venous Doppler",
@@ -51,6 +55,7 @@
   {
     "id": "highfreq",
     "title": "High-frequency scans",
+    "illus": "highfreq",
     "blurb": "Detailed scans of structures close to the skin.",
     "items": [
       "Thyroid and neck",
@@ -62,6 +67,7 @@
   {
     "id": "general",
     "title": "General and paediatric",
+    "illus": "general",
     "blurb": "Abdominal ultrasound for adults, and gentle scans for babies and children.",
     "items": [
       "Ultrasound abdomen",

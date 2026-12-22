@@ -63,31 +63,36 @@ const SERVICES = (() => { try { return JSON.parse($("#site-services").textConten
 /* Which page are we on? Each feature below runs only where its section exists. */
 const PAGE = document.body.dataset.page || "index";
 
-/* Scan chart (home): one row per scan */
+/* Timeline (home) */
 const list = $("#tl-list");
-if (list) list.innerHTML = SCANS.map((scan) => `
-  <tr class="tl-item" id="scan-${scan.id}" data-id="${scan.id}">
-    <td><span class="tl-name">${scan.name}</span><span class="tl-tag">${scan.routine ? "For all mothers" : "If your doctor advises"}</span></td>
-    <td>${scan.win}</td>
-    <td>${scan.purpose}</td>
-  </tr>`).join("");
+if (list) SCANS.forEach((scan) => {
+  const li = document.createElement("li");
+  li.className = "tl-item";
+  li.dataset.id = scan.id;
+  li.id = `scan-${scan.id}`;
+  const tag = scan.routine
+    ? '<span class="tl-tag">For all mothers</span>'
+    : '<span class="tl-tag advised">If advised</span>';
+  const marks = scan.dots
+    ? scan.dots.map((d) => `<span class="tl-dot" style="--s:${d}"></span>`).join("")
+    : `<span class="tl-bar${scan.routine ? "" : " advised"}${scan.open ? " open" : ""}" style="--s:${scan.s};--e:${scan.e}"></span>`;
+  li.innerHTML = `
+    <div class="tl-info">
+      <div class="tl-name">${scan.name} ${tag}</div>
+      <div class="tl-win">${scan.win}</div>
+      <p class="tl-purpose">${scan.purpose}</p>
+    </div>
+    <div class="tl-track" aria-hidden="true">${marks}</div>`;
+  list.appendChild(li);
+});
 
 /* Week finder */
 const range = $("#week-range");
 const weekNum = $("#week-num");
+const tri = $("#finder-tri");
 const dueNow = $("#due-now");
 const dueNext = $("#due-next");
-const ruler = $("#ruler");
-
-/* Draw the ruler: a tick per week, and the five scans for all mothers */
-if (ruler) {
-  const LABELS = { dating: "Dating", nt: "NT", tiffa: "TIFFA", growth: "Growth", bpp: "Biophysical" };
-  const ticks = Array.from({ length: 36 }, (_, i) => i + 5).map((t) =>
-    `<span class="ruler-tick${t % 5 === 0 ? " big" : ""}" style="--t:${t}">${t % 5 === 0 ? `<b>${t}</b>` : ""}</span>`);
-  const wins = SCANS.filter((s) => LABELS[s.id]).map((s) =>
-    `<span class="ruler-win${s.id === "bpp" ? " last" : ""}" data-id="${s.id}" style="--s:${s.s};--e:${s.e}"><span>${LABELS[s.id]}</span></span>`);
-  $("#ruler-scale").innerHTML = wins.join("") + ticks.join("");
-}
+const timeline = $("#timeline");
 
 function trimester(w) {
   if (w <= 13) return "First trimester";
@@ -103,8 +108,10 @@ function inWindow(scan, w) {
 function render(w) {
   if (!range) return;
   weekNum.textContent = w;
+  tri.textContent = trimester(w);
+  range.style.setProperty("--pct", `${((w - range.min) / (range.max - range.min)) * 100}%`);
   range.setAttribute("aria-valuetext", `${w} weeks, ${trimester(w).toLowerCase()}`);
-  ruler.style.setProperty("--w", w);
+  if (timeline) timeline.style.setProperty("--w", w);
 
   const now = SCANS.filter((s) => inWindow(s, w));
   const primary = now.find((s) => s.routine);
@@ -117,32 +124,32 @@ function render(w) {
   if (primary) {
     dueNow.className = "due";
     dueNow.innerHTML = `
-      <p class="due-label">Due around week ${w}</p>
+      <p class="due-label">Due around now</p>
       <h3>${primary.name}</h3>
       <p class="due-window">${primary.win}</p>
       <p class="due-purpose">${primary.purpose}</p>
       ${advisedLine}
-      <a class="btn btn-white" href="${bookUrl(primary, w)}">Book this scan</a>`;
+      <a class="btn due-book" href="${bookUrl(primary, w)}">Book this scan</a>`;
   } else if (next) {
     dueNow.className = "due due-empty";
     dueNow.innerHTML = `
-      <p class="due-label">Nothing due in week ${w}. Your next scan is the</p>
+      <p class="due-label">No routine scan due this week. Your next one:</p>
       <h3>${next.name}</h3>
       <p class="due-window">${next.win}</p>
       ${advisedLine}
-      <a class="btn btn-white" href="${bookUrl(next, w)}">Book it ahead</a>`;
+      <a class="btn due-book" href="${bookUrl(next, w)}">Book it ahead</a>`;
   } else {
     dueNow.className = "due due-empty";
     dueNow.innerHTML = `
-      <p class="due-label">No more routine scans</p>
+      <p class="due-label">Your routine scans are complete</p>
       <h3>Talk to us if your doctor advises another scan.</h3>
       ${advisedLine}
-      <a class="btn btn-white" href="book.html?scan=Not+sure%2C+need+advice&weeks=${w}">Ask about a scan</a>`;
+      <a class="btn due-book" href="book.html?scan=Not+sure%2C+need+advice&weeks=${w}">Ask about a scan</a>`;
   }
 
   if (next && primary) {
     dueNext.hidden = false;
-    dueNext.innerHTML = `<span class="next-label">After that</span><strong>${next.name}</strong><span class="win">${next.win}</span>`;
+    dueNext.innerHTML = `<span class="next-label">Next</span><strong>${next.name}</strong><span class="win">${next.win}</span>`;
   } else {
     dueNext.hidden = true;
   }
@@ -150,9 +157,8 @@ function render(w) {
   $$(".tl-item").forEach((li) => {
     const scan = SCANS.find((s) => s.id === li.dataset.id);
     li.classList.toggle("is-now", inWindow(scan, w));
-    $(".tl-tag", li).dataset.week = w;
+    li.classList.toggle("is-next", !!next && scan === next && !inWindow(scan, w));
   });
-  $$(".ruler-win").forEach((el) => el.classList.toggle("is-on", inWindow(SCANS.find((s) => s.id === el.dataset.id), w)));
 }
 
 function bookUrl(scan, w) {
@@ -288,8 +294,9 @@ if (range) {
 })();
 
 /* ------------------------------------------------------------------
-   Header: dropdowns, scan search, scroll-spy, drawer
+   Header: dropdowns, scan search, scroll-spy, compact on scroll, drawer
    ------------------------------------------------------------------ */
+const header = $(".site-header");
 const desktop = window.matchMedia("(min-width: 961px)");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -329,8 +336,14 @@ function goToTarget(target) {
   const el = frag && onThisPage ? document.getElementById(frag) : null;
   if (!el) { location.href = target; return; }
   const smooth = reducedMotion.matches ? "auto" : "smooth";
-  el.scrollIntoView({ behavior: smooth, block: "start" });
-  if (el.matches(".svc")) flash(el);
+  if (el.matches(".svc-card")) {  // a card in the sideways row: bring the row into view, then the card
+    $("#services").scrollIntoView({ behavior: smooth, block: "start" });
+    const track = $("#svc-track");
+    track.scrollTo({ left: el.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft), behavior: smooth });
+    setTimeout(() => flash(el), 350);
+  } else {
+    el.scrollIntoView({ behavior: smooth, block: "start" });
+  }
   history.replaceState(null, "", `#${frag}`);
 }
 
@@ -375,7 +388,7 @@ document.addEventListener("click", (e) => {
   const scanLink = e.target.closest("[data-goto-scan]");
   if (scanLink && list) { e.preventDefault(); closeDrawer(); goToScan(scanLink.dataset.gotoScan); return; }
   const svcLink = e.target.closest('a[href*="#svc-"]');
-  if (svcLink && $("#services")) { e.preventDefault(); closeDrawer(); goToTarget(`#${svcLink.getAttribute("href").split("#")[1]}`); }
+  if (svcLink && $("#svc-track")) { e.preventDefault(); closeDrawer(); goToTarget(`#${svcLink.getAttribute("href").split("#")[1]}`); }
 });
 
 /* Search: scans, services and pages, with keyboard support */
@@ -388,7 +401,7 @@ document.addEventListener("click", (e) => {
   const index = [
     ...SCANS.map((s) => ({ name: s.name, kind: s.routine ? "Pregnancy scan, for all mothers" : "Pregnancy scan, if advised", meta: s.dots ? "28, 32, 36 wk" : s.win.replace(/ weeks?/g, " wk").replace("11 wk to 13 wk 6 days", "11–13+6 wk").replace(/(\d+) to (\d+)/, "$1–$2").replace(/^At (the end of )?/, "").replace("From 10 to 11 wk onwards", "10+ wk"), terms: `${s.name} ${s.tags}`, run: () => goToScan(s.id) })),
     ...SERVICES.flatMap((svc) => {
-      const go = () => goToTarget(`index.html#svc-${svc.id}`);
+      const go = () => goToTarget(`${$("#svc-track") ? "" : "index.html"}#svc-${svc.id}`);
       return [
         { name: svc.title, kind: "Service group", terms: `${svc.title} ${svc.blurb}`, run: go },
         ...svc.items.map((item) => ({ name: item, kind: svc.title, terms: `${item} ${svc.title}`, run: go })),
@@ -432,8 +445,8 @@ document.addEventListener("click", (e) => {
     input.removeAttribute("aria-activedescendant");
     list.innerHTML = results.length
       ? results.map((r, i) => `<li role="option" id="res-${i}" aria-selected="false"><span><span class="res-name">${highlight(r.name, q)}</span><span class="res-kind">${esc(r.kind)}</span></span>${r.meta ? `<span class="res-meta">${esc(r.meta)}</span>` : ""}</li>`).join("")
-      : `<li class="search-empty" role="presentation">No scan matches “${esc(input.value.trim())}”. <a href="book.html" data-close-search>Ask us on the booking form</a> and we'll guide you.</li>`;
-    if (!q) list.insertAdjacentHTML("afterbegin", '<li class="search-empty" role="presentation">Routine pregnancy scans</li>');
+      : `<li class="search-empty" role="presentation">No scan matches “${esc(input.value.trim())}”. <a href="#book" data-close-search>Ask us on the booking form</a> and we'll guide you.</li>`;
+    if (!q) list.insertAdjacentHTML("afterbegin", '<li class="search-empty" role="presentation" style="padding:0.4rem 0.85rem 0.5rem;font-size:0.85rem">Routine pregnancy scans</li>');
     list.hidden = false;
     input.setAttribute("aria-expanded", "true");
   }
@@ -465,7 +478,7 @@ document.addEventListener("click", (e) => {
   list.addEventListener("pointerdown", (e) => {
     const opt = e.target.closest('[role="option"]');
     if (opt) { e.preventDefault(); choose(Number(opt.id.split("-")[1])); }
-    if (e.target.closest("[data-close-search]")) { e.preventDefault(); hide(); goToTarget("book.html"); }
+    if (e.target.closest("[data-close-search]")) { e.preventDefault(); hide(); goToTarget("#book"); }
   });
   input.addEventListener("blur", () => setTimeout(hide, 120));
 
@@ -516,6 +529,20 @@ drawer.addEventListener("keydown", (e) => {
 });
 desktop.addEventListener("change", (e) => { if (e.matches) closeDrawer(); });
 
+/* Compact header: the search row slides away after scrolling past the hero top */
+(function compact() {
+  let ticking = false;
+  const update = () => {
+    const on = desktop.matches && window.scrollY > 160 && !header.contains(document.activeElement);
+    header.classList.toggle("is-compact", on);
+    document.documentElement.classList.toggle("hdr-compact", on);
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  header.addEventListener("focusin", update);
+  update();
+})();
+
 /* Scroll-spy (home): highlight Pregnancy scans / Services while their sections are in view */
 (function scrollSpy() {
   const links = $$(".menu-link[data-spy]");
@@ -530,10 +557,153 @@ desktop.addEventListener("change", (e) => { if (e.matches) closeDrawer(); });
   sections.forEach((s) => spy.observe(s));
 })();
 
+/* Services row: previous / next buttons and arrow keys */
+(function servicesScroller() {
+  const track = $("#svc-track");
+  if (!track) return;
+  const prev = $('[data-scroll="-1"]');
+  const next = $('[data-scroll="1"]');
+  const step = () => (track.querySelector(".svc-card")?.offsetWidth || 340) + 24;
+  const go = (dir) => track.scrollBy({ left: dir * step(), behavior: reducedMotion.matches ? "auto" : "smooth" });
+  const update = () => {
+    prev.disabled = track.scrollLeft <= 4;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  };
+  prev.addEventListener("click", () => go(-1));
+  next.addEventListener("click", () => go(1));
+  track.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+  });
+  track.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
+
 /* Arriving from another page at index.html#scan-… or #svc-… */
 (function arrive() {
   const id = location.hash.slice(1);
   if (!id) return;
   if (id.startsWith("scan-") && list) requestAnimationFrame(() => goToScan(id.slice(5)));
-  else if (id.startsWith("svc-") && $("#services")) setTimeout(() => goToTarget(`#${id}`), 150);
+  else if (id.startsWith("svc-") && $("#svc-track")) setTimeout(() => goToTarget(`#${id}`), 150);
 })();
+
+/* ------------------------------------------------------------------
+   Scan field: a live ultrasound "fan" of speckle dots with a slow
+   sonar sweep, drawn behind the hero. Decorative only.
+   ------------------------------------------------------------------ */
+$$(".scan-field").forEach((canvas) => {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const soft = canvas.classList.contains("scan-field-soft");
+  const READOUTS = soft ? [] : ["CRL 45.2 mm", "NT 1.4 mm", "FHR 152 bpm", "GA 11w 4d", "PI 1.08"];
+  let dots = [], W = 0, H = 0, apex, radius, spread, running = false, raf = 0, last = 0;
+
+  // A small seeded random, so the speckle looks the same on every visit
+  let seed = 7;
+  const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+  function layout() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const wide = W > 900;
+    apex = soft ? { x: W * 0.86, y: -H * 0.3 } : { x: wide ? W * 0.7 : W * 0.62, y: -H * 0.04 };
+    radius = soft ? H * 1.45 : Math.max(H * 1.0, 560);
+    spread = soft ? 0.9 : 1.05;  // half-angle of the fan, in radians
+    seed = 7; dots = [];
+    const rows = soft ? 34 : 64;
+    for (let r = 0; r < rows; r++) {
+      const depth = 0.18 + (r / rows) * 0.82;
+      const count = Math.round(26 + depth * (soft ? 60 : 110));
+      for (let i = 0; i < count; i++) {
+        const a = -spread + (i / (count - 1)) * spread * 2 + (rand() - 0.5) * 0.02;
+        const rr = radius * depth + (rand() - 0.5) * 6;
+        // speckle: brighter bands, like tissue layers
+        const band = 0.5 + 0.5 * Math.sin(depth * 22 + Math.sin(a * 3) * 2);
+        const wall1 = Math.exp(-(((depth - (0.5 + Math.sin(a * 2.2) * 0.05)) / 0.035) ** 2));
+        const wall2 = Math.exp(-(((depth - (0.84 + Math.cos(a * 1.7) * 0.04)) / 0.05) ** 2));
+        const bright = Math.min(1, band * 0.55 + wall1 * 0.9 + wall2 * 0.7);
+        dots.push({ a, x: apex.x + Math.sin(a) * rr, y: apex.y + Math.cos(a) * rr, b: 0.12 + bright * 0.85 * (0.4 + rand() * 0.6), s: 1.1 + rand() * 1.7 + bright, g: rand() < 0.1 + wall1 * 0.25 });
+      }
+    }
+  }
+
+  function fanPath(rOuter) {
+    ctx.beginPath();
+    ctx.moveTo(apex.x, apex.y);
+    ctx.arc(apex.x, apex.y, rOuter, Math.PI / 2 - spread, Math.PI / 2 + spread);
+    ctx.closePath();
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    const sweep = Math.sin(t / 2600) * spread * 0.92;  // the sonar line swings across the fan
+    // the lit sector, like the image area of a scan screen
+    const lit = ctx.createRadialGradient(apex.x, apex.y, radius * 0.1, apex.x, apex.y, radius);
+    lit.addColorStop(0, `rgba(80, 90, 200, ${soft ? 0.18 : 0.28})`);
+    lit.addColorStop(1, "rgba(80, 90, 200, 0)");
+    fanPath(radius); ctx.fillStyle = lit; ctx.fill();
+    // sector edges
+    ctx.strokeStyle = `rgba(170, 178, 255, ${soft ? 0.12 : 0.22})`; ctx.lineWidth = 1;
+    [-spread, spread].forEach((a) => {
+      ctx.beginPath(); ctx.moveTo(apex.x, apex.y);
+      ctx.lineTo(apex.x + Math.sin(a) * radius, apex.y + Math.cos(a) * radius); ctx.stroke();
+    });
+    // depth scale ticks along the left edge
+    if (!soft) {
+      ctx.fillStyle = "rgba(170, 178, 255, 0.45)";
+      for (let k = 1; k <= 9; k++) {
+        const rr = radius * (k / 10), a = -spread - 0.04;
+        ctx.fillRect(apex.x + Math.sin(a) * rr - 3, apex.y + Math.cos(a) * rr, k % 5 === 0 ? 8 : 5, 1.5);
+      }
+    }
+    for (const d of dots) {
+      const near = Math.max(0, 1 - Math.abs(d.a - sweep) * 5);
+      const alpha = Math.min(1, d.b * (soft ? 0.7 : 1.1) + near * 0.6);
+      ctx.fillStyle = d.g || near > 0.6 ? `rgba(124, 240, 172, ${alpha})` : `rgba(170, 178, 255, ${alpha})`;
+      ctx.fillRect(d.x, d.y, d.s, d.s);
+    }
+    // sweep line
+    const grad = ctx.createLinearGradient(apex.x, apex.y, apex.x + Math.sin(sweep) * radius, apex.y + Math.cos(sweep) * radius);
+    grad.addColorStop(0, "rgba(124, 240, 172, 0)");
+    grad.addColorStop(1, `rgba(124, 240, 172, ${soft ? 0.18 : 0.35})`);
+    ctx.strokeStyle = grad; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(apex.x, apex.y); ctx.lineTo(apex.x + Math.sin(sweep) * radius, apex.y + Math.cos(sweep) * radius); ctx.stroke();
+    // floating readouts, like an ultrasound screen
+    if (READOUTS.length && W > 700) {
+      ctx.font = "500 12px Lexend, system-ui, sans-serif";
+      READOUTS.forEach((label, i) => {
+        const a = -spread * 0.75 + (i / (READOUTS.length - 1)) * spread * 1.5;
+        const rr = radius * (0.42 + (i % 2) * 0.2);
+        const x = apex.x + Math.sin(a) * rr, y = apex.y + Math.cos(a) * rr;
+        if (x < W * 0.52 || y > H - 30) return;  // keep clear of the headline and the cards
+        const glow = Math.max(0, 1 - Math.abs(a - sweep) * 2.2);
+        ctx.fillStyle = `rgba(214, 217, 245, ${0.35 + glow * 0.5})`;
+        ctx.fillText(label, x + 8, y - 6);
+        ctx.fillStyle = `rgba(124, 240, 172, ${0.5 + glow * 0.5})`;
+        ctx.beginPath(); ctx.arc(x, y, 2.5, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+  }
+
+  function frame(t) {
+    if (!running) return;
+    if (t - last > 33) { draw(t); last = t; }  // about 30 frames a second is plenty
+    raf = requestAnimationFrame(frame);
+  }
+  function start() {
+    if (running || reducedMotion.matches) return;
+    running = true; raf = requestAnimationFrame(frame);
+  }
+  function stop() { running = false; cancelAnimationFrame(raf); }
+
+  layout(); draw(0);
+  const watcher = new IntersectionObserver(([en]) => (en.isIntersecting ? start() : stop()));
+  watcher.observe(canvas);
+  document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+  reducedMotion.addEventListener("change", () => { stop(); draw(0); if (!reducedMotion.matches) start(); });
+  let resizeTimer;
+  window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { layout(); draw(last); }, 120); });
+});

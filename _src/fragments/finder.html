@@ -1,17 +1,19 @@
-    <section class="weeks on-colour" aria-label="Find your scan by week">
-      <div class="wrap">
-        <label class="weeks-q" for="week-range">How many weeks pregnant are you?</label>
-        <div class="ruler" id="ruler">
-          <div class="ruler-scale" id="ruler-scale" aria-hidden="true"></div>
-          <input type="range" id="week-range" class="week-range" min="5" max="40" step="1" value="12">
-          <span class="ruler-flag" id="week-num" aria-hidden="true">12</span>
-        </div>
-        <div class="weeks-answer">
-          <div class="due" id="due-now" aria-live="polite"></div>
-          <div>
-            <div class="next" id="due-next"></div>
-            <p class="weeks-note">These are the usual weeks for each scan. Your obstetrician will tell you which ones you need.</p>
+        <!-- Signature: week finder -->
+        <div class="finder" id="finder">
+          <div class="finder-head">
+            <label for="week-range" class="finder-q">How many weeks pregnant are you?</label>
+            <output class="finder-week" for="week-range" id="week-out"><span id="week-num">12</span> weeks</output>
           </div>
+          <input type="range" id="week-range" min="5" max="40" step="1" value="12"
+                 aria-describedby="finder-tri" class="week-range">
+          <div class="finder-scale" aria-hidden="true">
+            <span>5</span><span>13</span><span>20</span><span>28</span><span>36</span><span>40</span>
+          </div>
+          <p class="finder-tri" id="finder-tri">First trimester</p>
+
+          <div class="finder-result" aria-live="polite">
+            <div class="due" id="due-now"></div>
+            <div class="next" id="due-next"></div>
+          </div>
+          <p class="finder-note">A guide based on standard scan windows. Your obstetrician will advise the scans you need.</p>
         </div>
-      </div>
-    </section>
