@@ -6,6 +6,7 @@
 
 Edit the files in _src/ (pages, partials, fragments, services.json), then run this.
 """
+import hashlib
 import html
 import json
 import shutil
@@ -97,8 +98,8 @@ def service_cards(services):
 CTA_BAND = """    <section class="cta-band" aria-labelledby="cta-title">
       <div class="wrap cta-inner">
         <div>
-          <h2 id="cta-title">Ready to book your scan?</h2>
-          <p>Send your request on WhatsApp in under a minute, or call us to choose a time.</p>
+          <h2 id="cta-title">Book on WhatsApp</h2>
+          <p>Fill in a short form, send it, and we'll reply with a time.</p>
         </div>
         <div class="cta-actions">
           <a class="btn btn-light btn-lg" href="book.html">Book a scan</a>
@@ -147,6 +148,9 @@ def build(out_dir: Path, preview: bool):
         if preview:
             page = page.replace(f'  <link rel="canonical" href="https://sriscans.in/{meta["path"]}">\n', "")
         assert "{{" not in page, f"unfilled token in {name}: {page[page.index('{{'):page.index('{{') + 40]}"
+        # stamp styles and script so browsers never mix old and new versions
+        for f in ("styles.css", "header.css", "sections.css", "app.js"):
+            page = page.replace(f'"{f}"', f'"{f}?v={hashlib.sha1((ROOT / f).read_bytes()).hexdigest()[:8]}"')
         (out_dir / f"{name}.html").write_text(page)
     print(f"built {', '.join(f'{n}.html' for n in PAGES)} -> {out_dir}")
 
