@@ -1,10 +1,10 @@
 /* Sri Scans — page sections (v2)
    VOICE   calm, clinical, confident: a specialist clinic, not a startup
    IDEA    the ultrasound screen: a dark field where a scan fan glows into view
-   PICTURE a live speckle fan with a slow sonar sweep in the hero and behind the scan list; line drawings in scan fans on cards.
+   PICTURE a live speckle fan with a slow sonar sweep in the hero and behind the scan list.
            Flat colour throughout: no gradients, frosted glass or glow
    COLOUR  logo indigo for depth, logo green for light and signal, white for reading
-   LAYOUT  dark hero → cards overlapping its edge → dark stats → light, airy sections → dark close */
+   LAYOUT  dark hero → dark stats → light, airy sections → dark close */
 
 :root {
   --night: #102646;
@@ -35,13 +35,9 @@
   position: relative; overflow: hidden; isolation: isolate;
   background: var(--night-2);
   color: var(--white);
-  padding: clamp(56px, 7vw, 96px) 0 clamp(170px, 16vw, 210px);
+  padding: clamp(56px, 7vw, 96px) 0;
 }
 .scan-field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
-.hero-dark::after {   /* soft floor so the overlapping cards sit on light */
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; z-index: -1;
-  background: none;
-}
 .hero-dark-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
 .hero-dark .hero-place { font: 500 var(--fs-sm) var(--font-display); color: var(--glow); margin-bottom: var(--space-4); }
 .hero-dark h1 { color: var(--white); font-size: clamp(2.3rem, 1.4rem + 3.2vw, 3.7rem); max-width: 16ch; letter-spacing: -0.03em; }
@@ -49,36 +45,8 @@
 .hero-ctas { margin-top: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .hero-dark .finder { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.6); border: 0; }
 
-/* ---------- Explore: cards over the hero's edge ---------- */
-.explore { position: relative; z-index: 2; margin-top: clamp(-150px, -12vw, -120px); }
-.explore-title { color: var(--white); font-size: var(--fs-md); font-weight: 500; margin-bottom: var(--space-4); }
-.explore-row { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-3); }
-.explore-card {
-  position: relative; display: block; height: 210px; border-radius: 18px; overflow: hidden; text-decoration: none;
-  background: var(--indigo);
-  transition: background-color 160ms var(--ease-out);
-}
-.explore-card .illus { position: absolute; inset: 8px 8px 44px; width: calc(100% - 16px); height: calc(100% - 52px); }
-.explore-card span {
-  position: absolute; left: 10px; right: 10px; bottom: 10px; padding: 0.55rem 0.8rem;
-  font: 600 1rem var(--font-display); color: var(--white); text-align: center;
-  background: var(--night); border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-}
-.explore-card:hover { background: var(--night-2); }
-.explore-card:hover .ln { stroke: var(--glow); }
-
-/* Line illustrations in a scan fan */
-.illus { display: block; }
-.illus .fan { fill: rgba(255, 255, 255, 0.06); stroke: rgba(255, 255, 255, 0.24); stroke-width: 1.2; }
-.illus .fan-arc { fill: none; stroke: rgba(255, 255, 255, 0.1); stroke-width: 1; }
-.illus .ln { fill: none; stroke: var(--white); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: stroke 240ms var(--ease-out); }
-.illus .ln.g { stroke: var(--glow); }
-.illus .ln.faint { stroke: rgba(255, 255, 255, 0.3); stroke-width: 1; }
-
 /* ---------- Stats band ---------- */
 .stats {
-  margin-top: clamp(56px, 7vw, 96px);
   background: var(--night);
   color: #D5DFED; padding: clamp(56px, 7vw, 96px) 0;
 }
@@ -206,13 +174,8 @@
 .site-footer nav a:hover, .site-footer div > p > a:hover { color: var(--glow); text-decoration: underline; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1080px) {
-  .explore-row { grid-template-columns: repeat(5, minmax(150px, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-3); }
-  .explore-row li { scroll-snap-align: start; }
-}
 @media (max-width: 960px) {
   .hero-dark-grid, .stats-grid, .split-grid, .story-grid, .prep-grid { grid-template-columns: minmax(0, 1fr); }
-  .hero-dark { padding-bottom: 190px; }
   /* the list is several screens tall here, so one screen-sized fan stays put while it scrolls */
   .services2 .scan-field { position: sticky; inset: 0 auto auto 0; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; }
   .svc-row { grid-template-columns: minmax(0, 1fr); }
@@ -225,15 +188,10 @@
 }
 @media (max-width: 600px) {
   .hero-ctas .btn { flex: 1 1 100%; }
-  .explore-row { grid-template-columns: repeat(5, 72%); }
-  .explore-card { height: 190px; }
   .stat-list { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
   .svc-row ul { columns: 1; }
   .split { padding: var(--space-8) 0; }
   .footer-grid { grid-template-columns: minmax(0, 1fr); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .explore-card, .explore-card:hover { background: var(--night-2); }
 }
 
 /* Hero finder as dark frosted glass, so the scan field glows through */

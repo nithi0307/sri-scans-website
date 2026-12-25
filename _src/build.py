@@ -51,16 +51,6 @@ PAGES = {
     },
 }
 
-# Line illustrations in a scan "fan", used on the explore cards
-FAN = '<path class="fan" d="M80 6 L22 90 Q80 106 138 90 Z"/><path class="fan-arc" d="M45 60 Q80 72 115 60"/><path class="fan-arc" d="M33 76 Q80 90 127 76"/>'
-ILLUS = {
-    "pregnancy": '<circle class="ln" cx="70" cy="52" r="12"/><path class="ln" d="M81 57 C97 56 104 70 97 79 C90 87 76 84 73 74"/><path class="ln g" d="M64 49 q3 -3 6 0"/>',
-    "fertility": '<circle class="ln" cx="66" cy="52" r="10"/><circle class="ln g" cx="90" cy="48" r="7"/><circle class="ln" cx="84" cy="68" r="5"/><circle class="ln g" cx="62" cy="72" r="4"/><circle class="ln" cx="100" cy="64" r="4"/>',
-    "women": '<path class="ln" d="M60 44 C60 36 100 36 100 44 C100 57 89 65 80 74 C71 65 60 57 60 44 Z"/><path class="ln g" d="M60 42 C50 38 44 44 40 41"/><path class="ln g" d="M100 42 C110 38 116 44 120 41"/>',
-    "doppler": '<path class="ln g" d="M30 70 L44 70 L50 42 L56 66 L66 68 L76 68 L82 40 L88 66 L98 68 L108 68 L114 44 L120 66 L130 68"/><path class="ln faint" d="M30 74 H130"/>',
-    "highfreq": '<path class="ln" d="M64 42 C52 46 52 72 66 74 C74 74 76 62 77 56"/><path class="ln" d="M96 42 C108 46 108 72 94 74 C86 74 84 62 83 56"/><path class="ln g" d="M77 58 Q80 62 83 58"/>',
-    "general": '<path class="ln" d="M68 42 C54 42 52 64 63 72 C71 78 78 70 74 62 C72 56 79 52 77 47 C76 44 72 42 68 42 Z"/><path class="ln g" d="M96 46 C106 46 110 62 102 70 C96 76 88 70 91 63 C93 58 88 54 90 50 C91 47 93 46 96 46 Z"/>',
-}
 BOOK_AS = {
     "fertility": "Fertility / follicular study",
     "women": "Pelvic or transvaginal scan",
@@ -68,10 +58,6 @@ BOOK_AS = {
     "highfreq": "Thyroid, neck or breast scan",
     "general": "Ultrasound abdomen",
 }
-
-
-def illus(key):
-    return f'<svg class="illus" viewBox="0 0 160 100" aria-hidden="true" focusable="false">{FAN}{ILLUS[key]}</svg>'
 
 
 def service_list(services):
@@ -127,8 +113,6 @@ def build(out_dir: Path, preview: bool):
         body = read(f"pages/{name}.html")
         for k, v in tokens.items():
             body = body.replace(k, v.rstrip("\n"))
-        for key in ILLUS:
-            body = body.replace(f"{{{{ILLUS:{key}}}}}", illus(key))
         page = head + header + body + "\n" + footer.replace("  <script src=\"app.js\"", site_data + "  <script src=\"app.js\"")
         current = {"home": name == "index", "about": name == "about", "book": name == "book", "visit": False,
                    "privacy": name == "privacy", "terms": name == "terms"}

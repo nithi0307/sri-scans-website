@@ -9,7 +9,7 @@ Website for **Sri Scans**, a fetal and women's ultrasound clinic in Kovilambakka
 
 | Page | What's on it |
 |---|---|
-| `index.html` (Home) | Live ultrasound "scan field" hero with the pregnancy week finder, illustrated scan cards, stats, pregnancy scan timeline, a text list of all scans over the scan field, radiologist teaser, common questions |
+| `index.html` (Home) | Live ultrasound "scan field" hero with the pregnancy week finder, stats, pregnancy scan timeline, a text list of all scans over the scan field, radiologist teaser, common questions |
 | `about.html` | Clinic story, accreditations, full radiologist profile |
 | `book.html` | Booking steps, WhatsApp booking form (pre-filled from "Book this scan" links), address and directions, what to bring |
 
