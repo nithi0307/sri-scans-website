@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Book a scan | Sri Scans, Kovilambakkam</title>
   <meta name="description" content="Book an ultrasound scan at Sri Scans, Kovilambakkam. Send your request on WhatsApp and we&#x27;ll confirm a time. Address and directions.">
-  <meta name="theme-color" content="#24498A">
+  <meta name="theme-color" content="#FFFFFF">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://sriscans.in/book.html">
   <meta property="og:type" content="website">
@@ -20,9 +20,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..700&family=Hind+Madurai:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7e63ae4f">
-  <link rel="stylesheet" href="header.css?v=a80dd4ca">
-  <link rel="stylesheet" href="sections.css?v=5462c56a">
+  <link rel="stylesheet" href="styles.css?v=b06430d1">
+  <link rel="stylesheet" href="header.css?v=cb0c6b01">
+  <link rel="stylesheet" href="sections.css?v=a7f3789a">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -30,6 +30,8 @@
     "name": "Sri Scans",
     "url": "https://sriscans.in/",
     "logo": "https://sriscans.in/assets/logo.png",
+    "telephone": "+919094651100",
+    "email": "sriscanschennai@gmail.com",
     "medicalSpecialty": ["Radiology", "Obstetric", "Gynecologic"],
     "foundingDate": "2016-03-18",
     "address": {
@@ -80,8 +82,7 @@
                 <ul class="drop-scans" data-routine="false"></ul>
               </div>
               <a class="drop-cta" href="index.html#journey">
-                <strong>Not sure which scan is next?</strong>
-                <span>Find your scans by week of pregnancy</span>
+                <strong>Find your scans by week</strong>
               </a>
             </div>
           </li>
@@ -110,13 +111,11 @@
     <section class="page-hero" aria-labelledby="page-title">
       <canvas class="scan-field scan-field-soft" aria-hidden="true"></canvas>
       <div class="wrap page-hero-inner">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Book a scan</span></nav>
         <h1 id="page-title">Book a scan</h1>
-        <p class="lede">Choose your scan and a preferred date. Your request goes to us on WhatsApp, and we'll confirm a time with you.</p>
         <ol class="steps">
-          <li><strong>Fill in the form</strong><span>Your name, number and the scan you need</span></li>
-          <li><strong>Send it on WhatsApp</strong><span>WhatsApp opens with your request written. Press Send.</span></li>
-          <li><strong>We confirm your time</strong><span>We reply on WhatsApp with your appointment</span></li>
+          <li><strong>Fill in the form</strong></li>
+          <li><strong>Send it on WhatsApp</strong></li>
+          <li><strong>We confirm your time</strong></li>
         </ol>
       </div>
     </section>
@@ -125,7 +124,6 @@
       <div class="wrap book-grid">
         <div class="book-form-wrap">
           <h2 id="book-title">Your details</h2>
-          <p class="book-intro">Fields marked * are needed. Everything else helps us prepare.</p>
 
           <div class="error-summary" id="error-summary" tabindex="-1" hidden>
             <p><strong>Check these details before sending:</strong></p>
@@ -135,14 +133,12 @@
           <form class="book-form" id="book-form" novalidate>
             <div class="field">
               <label for="f-name">Your name <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="f-name-hint f-name-err">
-              <p class="field-hint" id="f-name-hint">Booking for a child? Enter the parent or guardian's name, and add the child's name and age in the notes.</p>
+              <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="f-name-err">
               <p class="field-error" id="f-name-err" hidden></p>
             </div>
             <div class="field">
               <label for="f-phone">Mobile number <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" required aria-describedby="f-phone-hint f-phone-err">
-              <p class="field-hint" id="f-phone-hint">10-digit number, so we can call you back</p>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" required aria-describedby="f-phone-err">
               <p class="field-error" id="f-phone-err" hidden></p>
             </div>
             <div class="field">
@@ -182,14 +178,13 @@
               </div>
               <div class="field">
                 <label for="f-weeks">Weeks pregnant</label>
-                <input id="f-weeks" name="weeks" type="number" inputmode="numeric" min="4" max="42" aria-describedby="f-weeks-hint f-weeks-err">
-                <p class="field-hint" id="f-weeks-hint">If applicable</p>
+                <input id="f-weeks" name="weeks" type="number" inputmode="numeric" min="4" max="42" aria-describedby="f-weeks-err">
                 <p class="field-error" id="f-weeks-err" hidden></p>
               </div>
             </div>
             <div class="field">
               <label for="f-notes">Anything we should know</label>
-              <textarea id="f-notes" name="notes" rows="3" maxlength="500" placeholder="For example, your doctor's referral or a preferred time"></textarea>
+              <textarea id="f-notes" name="notes" rows="3" maxlength="500"></textarea>
             </div>
             <div class="field field-check">
               <div class="check-row">
@@ -218,6 +213,9 @@
             <li><a class="js-wa-link" href="book.html">
               <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21l1.7-5.1A8.5 8.5 0 1 1 8.2 19.4z"/><path d="M9 10c.4 1.8 2.2 3.6 4 4l1.2-1.2 2 1-.4 1.4c-3.2.4-7.4-3.8-7-7l1.4-.4 1 2z"/></svg>
               WhatsApp</a></li>
+            <li><a href="mailto:sriscanschennai@gmail.com">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+              sriscanschennai@gmail.com</a></li>
             <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=12.9417286,80.1829222" target="_blank" rel="noopener">
               <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
               Get directions</a></li>
@@ -238,7 +236,6 @@
             </svg>
             <span class="map-label">Open in Google Maps</span>
           </a>
-          <p class="visit-note">Scans are by appointment. Call or message us to choose a time.</p>
         </aside>
       </div>
     </section>
@@ -247,10 +244,10 @@
       <div class="wrap prep-grid">
         <h2 id="prep-title">Before your visit</h2>
         <ul class="prep-list">
-          <li><strong>Bring your prescription</strong><span>Your doctor's referral or prescription, if you have one.</span></li>
-          <li><strong>Bring earlier reports</strong><span>Previous scan reports help us compare and track changes.</span></li>
-          <li class="prep-notice"><strong>Sex determination is not done</strong><span>Determining the sex of a foetus is prohibited and punishable under the PC&amp;PNDT Act, 1994.</span></li>
-          <li><strong>Not sure which scan?</strong><span>Choose “Not sure, need advice” in the form and we'll guide you. You can also <a href="index.html#journey">check scans by week</a>.</span></li>
+          <li><strong>Bring your prescription</strong></li>
+          <li><strong>Bring earlier reports</strong></li>
+          <li class="prep-notice"><strong>Sex determination is not done here. It is prohibited under the PC&amp;PNDT Act, 1994.</strong></li>
+          <li><strong>Not sure which scan? <a href="index.html#journey">Check by week</a></strong></li>
         </ul>
       </div>
     </section>
@@ -260,7 +257,6 @@
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <span class="footer-logo"><img src="assets/logo.png" alt="Sri Scans" width="552" height="140" loading="lazy"></span>
-        <p>Advanced ultrasonography: fetal and women's imaging, general radiology, 3D/4D and colour Doppler. Serving Kovilambakkam and nearby areas since 2016.</p>
         <a class="btn btn-light" href="book.html">Book a scan</a>
       </div>
       <nav aria-label="Scans">
@@ -287,6 +283,7 @@
         <p>152, Madipakkam – Medavakkam Main Road, Kovilambakkam (behind Perfect Stay), Chennai 600129</p>
         <p><a href="https://maps.app.goo.gl/fVUqHDajroWioxgKA" target="_blank" rel="noopener">Open in Google Maps</a></p>
         <p><a class="js-phone-link" href="book.html"><span class="js-phone-text">Call us</span></a></p>
+        <p><a href="mailto:sriscanschennai@gmail.com">sriscanschennai@gmail.com</a></p>
       </div>
     </div>
     <div class="wrap footer-notice">
@@ -346,6 +343,6 @@
     <a class="bar-book" href="book.html">Book a scan</a>
   </div>
 
-  <script src="app.js?v=71e6dff2" defer></script>
+  <script src="app.js?v=34f8198e" defer></script>
 </body>
 </html>

@@ -81,7 +81,6 @@ CTA_BAND = """    <section class="cta-band" aria-labelledby="cta-title">
       <div class="wrap cta-inner">
         <div>
           <h2 id="cta-title">Book on WhatsApp</h2>
-          <p>Fill in a short form, send it, and we'll reply with a time.</p>
         </div>
         <div class="cta-actions">
           <a class="btn btn-light btn-lg" href="book.html">Book a scan</a>

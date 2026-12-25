@@ -4,32 +4,33 @@
    on the page updates from these two values.
    ------------------------------------------------------------------ */
 const CLINIC = {
-  phone: "",      // e.g. "+91 98XXX XXXXX"  (shown on the page and used for tel: links)
-  whatsapp: "",   // e.g. "9198XXXXXXXX"     (country code + number, digits only)
+  phone: "+91 90946 51100",   // shown on the page and used for tel: links
+  whatsapp: "919094651100",  // country code + number, digits only
 };
 
 /* Pregnancy scan windows, from the Sri Scans scan indication chart.
-   s / e = start and end week. routine = recommended for all mothers. */
+   s / e = start and end week. routine = recommended for all mothers.
+   purpose = why the scan is done, from the same chart. Kept for reference, not shown. */
 const SCANS = [
-  { id: "dating", tags: "early pregnancy viability first scan", name: "Dating scan", s: 6, e: 8, win: "6 to 8 weeks", routine: true,
+  { id: "dating", name: "Dating scan", s: 6, e: 8, win: "6 to 8 weeks", routine: true,
     purpose: "Confirms where the pregnancy is, dates it and checks that it is viable." },
-  { id: "nipt", tags: "nipt cell free dna blood test", name: "NIPT (blood test)", s: 10, e: 20, open: true, win: "From 10 to 11 weeks onwards", routine: false,
+  { id: "nipt", name: "NIPT (blood test)", s: 10, e: 20, open: true, win: "From 10 to 11 weeks onwards", routine: false,
     purpose: "For an intermediate-risk screening result, or an unossified nasal bone seen in the second trimester." },
-  { id: "nt", tags: "nt nuchal translucency double marker first trimester screening fts down syndrome trisomy", name: "NT scan with double marker", s: 11, e: 13.86, win: "11 weeks to 13 weeks 6 days", routine: true, book: "NT scan with double marker",
+  { id: "nt", name: "NT scan with double marker", s: 11, e: 13.86, win: "11 weeks to 13 weeks 6 days", routine: true, book: "NT scan with double marker",
     purpose: "The first trimester combined screening test. Screens for markers of chromosomal conditions such as trisomies." },
-  { id: "early", tags: "early anomaly 16 weeks", name: "Early anomaly scan", s: 16, e: 18, win: "16 to 18 weeks", routine: false,
+  { id: "early", name: "Early anomaly scan", s: 16, e: 18, win: "16 to 18 weeks", routine: false,
     purpose: "For higher-risk mothers: diabetes, an anomaly in a previous pregnancy, intermediate-risk screening or increased NT." },
-  { id: "quad", tags: "quadruple quad marker blood test triple", name: "Quadruple screening with scan", s: 16, e: 18, win: "16 to 18 weeks", routine: false,
+  { id: "quad", name: "Quadruple screening with scan", s: 16, e: 18, win: "16 to 18 weeks", routine: false,
     purpose: "Offered to women who missed the first trimester combined screening test." },
-  { id: "tiffa", tags: "tiffa anomaly level 2 targeted fetal anatomy 20 weeks", name: "TIFFA / anomaly scan", s: 18, e: 20, win: "18 to 20 weeks", routine: true,
+  { id: "tiffa", name: "TIFFA / anomaly scan", s: 18, e: 20, win: "18 to 20 weeks", routine: true,
     purpose: "A detailed check of your baby's anatomy, recommended for all pregnant women." },
-  { id: "echo", tags: "fetal echo heart echocardiography", name: "Fetal echocardiography", s: 20, e: 24, win: "20 to 24 weeks", routine: false,
+  { id: "echo", name: "Fetal echocardiography", s: 20, e: 24, win: "20 to 24 weeks", routine: false,
     purpose: "A detailed heart scan for higher-risk mothers, such as those with diabetes or a heart anomaly in a previous baby." },
-  { id: "growth", tags: "growth third trimester 3d 4d", name: "Growth scan", s: 28, e: 32, win: "28 to 32 weeks", routine: true,
+  { id: "growth", name: "Growth scan", s: 28, e: 32, win: "28 to 32 weeks", routine: true,
     purpose: "Checks how your baby is growing between scans." },
-  { id: "doppler", tags: "doppler growth blood flow", name: "Growth scan with Doppler", s: 28, e: 36, dots: [28, 32, 36], win: "At 28, 32 and 36 weeks", routine: false,
+  { id: "doppler", name: "Growth scan with Doppler", s: 28, e: 36, dots: [28, 32, 36], win: "At 28, 32 and 36 weeks", routine: false,
     purpose: "Tracks growth for mothers with diabetes, Rh-negative blood type, high blood pressure or kidney disease." },
-  { id: "bpp", tags: "bpp biophysical profile 36 weeks well being", name: "Growth scan with biophysical profile", s: 36, e: 40, win: "At the end of 36 weeks", routine: true,
+  { id: "bpp", name: "Growth scan with biophysical profile", s: 36, e: 40, win: "At the end of 36 weeks", routine: true,
     purpose: "Checks your baby's growth and well-being before delivery." },
 ];
 
@@ -79,7 +80,6 @@ if (list) SCANS.forEach((scan) => {
     <div class="tl-info">
       <div class="tl-name">${scan.name} ${tag}</div>
       <div class="tl-win">${scan.win}</div>
-      <p class="tl-purpose">${scan.purpose}</p>
     </div>
     <div class="tl-track" aria-hidden="true">${marks}</div>`;
   list.appendChild(li);
@@ -88,7 +88,6 @@ if (list) SCANS.forEach((scan) => {
 /* Week finder */
 const range = $("#week-range");
 const weekNum = $("#week-num");
-const tri = $("#finder-tri");
 const dueNow = $("#due-now");
 const dueNext = $("#due-next");
 const timeline = $("#timeline");
@@ -107,42 +106,32 @@ function inWindow(scan, w) {
 function render(w) {
   if (!range) return;
   weekNum.textContent = w;
-  tri.textContent = trimester(w);
   range.style.setProperty("--pct", `${((w - range.min) / (range.max - range.min)) * 100}%`);
   range.setAttribute("aria-valuetext", `${w} weeks, ${trimester(w).toLowerCase()}`);
   if (timeline) timeline.style.setProperty("--w", w);
 
   const now = SCANS.filter((s) => inWindow(s, w));
   const primary = now.find((s) => s.routine);
-  const others = now.filter((s) => s !== primary);
   const next = SCANS.find((s) => s.routine && Math.floor(s.s) > w);
-  const advisedLine = others.length
-    ? `<p class="due-more">${primary ? "Also in this window" : "In this window"}, if advised: ${others.map((o) => o.name).join(", ")}</p>`
-    : "";
-
   if (primary) {
     dueNow.className = "due";
     dueNow.innerHTML = `
       <p class="due-label">Due around now</p>
       <h3>${primary.name}</h3>
       <p class="due-window">${primary.win}</p>
-      <p class="due-purpose">${primary.purpose}</p>
-      ${advisedLine}
       <a class="btn due-book" href="${bookUrl(primary, w)}">Book this scan</a>`;
   } else if (next) {
     dueNow.className = "due due-empty";
     dueNow.innerHTML = `
-      <p class="due-label">No routine scan due this week. Your next one:</p>
+      <p class="due-label">Your next scan</p>
       <h3>${next.name}</h3>
       <p class="due-window">${next.win}</p>
-      ${advisedLine}
       <a class="btn due-book" href="${bookUrl(next, w)}">Book it ahead</a>`;
   } else {
     dueNow.className = "due due-empty";
     dueNow.innerHTML = `
-      <p class="due-label">Your routine scans are complete</p>
-      <h3>Talk to us if your doctor advises another scan.</h3>
-      ${advisedLine}
+      <p class="due-label">Routine scans complete</p>
+      <h3>Need another scan?</h3>
       <a class="btn due-book" href="book.html?scan=Not+sure%2C+need+advice&weeks=${w}">Ask about a scan</a>`;
   }
 
@@ -503,10 +492,7 @@ $$(".scan-field").forEach((canvas) => {
     ctx.clearRect(0, 0, W, H);
     const sweep = Math.sin(t / 2600) * spread * 0.92;  // the sonar line swings across the fan
     // the lit sector, like the image area of a scan screen
-    const lit = ctx.createRadialGradient(apex.x, apex.y, radius * 0.1, apex.x, apex.y, radius);
-    lit.addColorStop(0, `rgba(70, 112, 178, ${soft ? 0.18 : 0.28})`);
-    lit.addColorStop(1, "rgba(70, 112, 178, 0)");
-    fanPath(radius); ctx.fillStyle = lit; ctx.fill();
+    fanPath(radius); ctx.fillStyle = `rgba(70, 112, 178, ${soft ? 0.1 : 0.16})`; ctx.fill();
     // sector edges
     ctx.strokeStyle = `rgba(168, 194, 232, ${soft ? 0.12 : 0.22})`; ctx.lineWidth = 1;
     [-spread, spread].forEach((a) => {
@@ -528,10 +514,7 @@ $$(".scan-field").forEach((canvas) => {
       ctx.fillRect(d.x, d.y, d.s, d.s);
     }
     // sweep line
-    const grad = ctx.createLinearGradient(apex.x, apex.y, apex.x + Math.sin(sweep) * radius, apex.y + Math.cos(sweep) * radius);
-    grad.addColorStop(0, "rgba(169, 217, 143, 0)");
-    grad.addColorStop(1, `rgba(169, 217, 143, ${soft ? 0.18 : 0.35})`);
-    ctx.strokeStyle = grad; ctx.lineWidth = 1.5;
+    ctx.strokeStyle = `rgba(169, 217, 143, ${soft ? 0.12 : 0.25})`; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(apex.x, apex.y); ctx.lineTo(apex.x + Math.sin(sweep) * radius, apex.y + Math.cos(sweep) * radius); ctx.stroke();
   }
 
