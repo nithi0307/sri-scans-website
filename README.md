@@ -13,7 +13,7 @@ Website for **Sri Scans**, a fetal and women's ultrasound clinic in Kovilambakka
 | `about.html` | Clinic story, accreditations, full radiologist profile |
 | `book.html` | Booking steps, WhatsApp booking form (pre-filled from "Book this scan" links), address and directions, what to bring |
 
-Across all pages: two-row header with scan search (press `/`), dropdown menus, a floating nav bar on scroll, and a slide-in menu on phones.
+Across all pages: two-row header, dropdown menus, a floating nav bar on scroll, and a slide-in menu on phones.
 
 ## How the pages are built
 
@@ -24,7 +24,7 @@ The three pages share one header, footer and service list, so they're assembled 
 | `pages/` | The main content of each page |
 | `partials/` | Shared head, header and footer |
 | `fragments/` | Sections reused across pages (week finder, timeline, FAQ, doctor, booking form) |
-| `services.json` | Service groups, used for the scan list and site-wide search |
+| `services.json` | Service groups, used for the scan list |
 | `build.py` | Puts it all together |
 
 After editing anything in `_src/`, rebuild:
@@ -44,9 +44,9 @@ python3 _src/build.py --preview ../preview-build
 | File | What it is |
 |---|---|
 | `styles.css` | Brand colours, type and core components |
-| `header.css` | Header, menus, search and mobile drawer |
+| `header.css` | Header, menus and mobile drawer |
 | `sections.css` | Page sections: hero, cards, stats, banners |
-| `app.js` | Week finder, timeline, search, menus, booking, scan-field animation |
+| `app.js` | Week finder, timeline, menus, booking, scan-field animation |
 | `assets/` | Logo and browser-tab icon |
 | `404.html`, `robots.txt`, `sitemap.xml`, `_headers` | Hosting extras for sriscans.in |
 | `DOMAIN-SETUP.md` | How to buy sriscans.in and host the site on Netlify |

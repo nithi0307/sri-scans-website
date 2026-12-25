@@ -98,7 +98,6 @@ def read(p):
 def build(out_dir: Path, preview: bool):
     services = json.loads(read("services.json"))
     header, footer, head = read("partials/header.html"), read("partials/footer.html"), read("partials/head.html")
-    site_data = f'  <script type="application/json" id="site-services">{json.dumps(services, ensure_ascii=False)}</script>\n'
     tokens = {
         "{{FINDER}}": read("fragments/finder.html"),
         "{{JOURNEY}}": read("fragments/journey.html"),
@@ -113,7 +112,7 @@ def build(out_dir: Path, preview: bool):
         body = read(f"pages/{name}.html")
         for k, v in tokens.items():
             body = body.replace(k, v.rstrip("\n"))
-        page = head + header + body + "\n" + footer.replace("  <script src=\"app.js\"", site_data + "  <script src=\"app.js\"")
+        page = head + header + body + "\n" + footer
         current = {"home": name == "index", "about": name == "about", "book": name == "book", "visit": False,
                    "privacy": name == "privacy", "terms": name == "terms"}
         for k, on in current.items():

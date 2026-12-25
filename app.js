@@ -36,8 +36,7 @@ const SCANS = [
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-/* Service groups, written into every page by the build (from _src/services.json) */
-const SERVICES = (() => { try { return JSON.parse($("#site-services").textContent); } catch { return []; } })();
+
 
 /* Contact links. Until the numbers are filled in, call and WhatsApp
    buttons lead to the booking form instead of dialling a blank number. */
@@ -294,7 +293,7 @@ if (range) {
 })();
 
 /* ------------------------------------------------------------------
-   Header: dropdowns, scan search, scroll-spy, compact on scroll, drawer
+   Header: dropdowns, scroll-spy, compact on scroll, drawer
    ------------------------------------------------------------------ */
 const header = $(".site-header");
 const desktop = window.matchMedia("(min-width: 961px)");
@@ -385,113 +384,6 @@ document.addEventListener("click", (e) => {
   if (svcLink && $("#services")) { e.preventDefault(); closeDrawer(); goToTarget(`#${svcLink.getAttribute("href").split("#")[1]}`); }
 });
 
-/* Search: scans, services and pages, with keyboard support */
-(function search() {
-  const wrap = $("#search");
-  const input = $("#search-input");
-  const list = $("#search-results");
-  const toggle = $(".search-toggle");
-
-  const index = [
-    ...SCANS.map((s) => ({ name: s.name, kind: s.routine ? "Pregnancy scan, for all mothers" : "Pregnancy scan, if advised", meta: s.dots ? "28, 32, 36 wk" : s.win.replace(/ weeks?/g, " wk").replace("11 wk to 13 wk 6 days", "11–13+6 wk").replace(/(\d+) to (\d+)/, "$1–$2").replace(/^At (the end of )?/, "").replace("From 10 to 11 wk onwards", "10+ wk"), terms: `${s.name} ${s.tags}`, run: () => goToScan(s.id) })),
-    ...SERVICES.flatMap((svc) => {
-      const go = () => goToTarget(`${$("#services") ? "" : "index.html"}#svc-${svc.id}`);
-      return [
-        { name: svc.title, kind: "Service group", terms: `${svc.title} ${svc.blurb}`, run: go },
-        ...svc.items.map((item) => ({ name: item, kind: svc.title, terms: `${item} ${svc.title}`, run: go })),
-      ];
-    }),
-    { name: "Dr. Sripriya T, our radiologist", kind: "About us", terms: "doctor radiologist sripriya fmf qualifications", run: () => goToTarget("about.html#doctor") },
-    { name: "About Sri Scans", kind: "About us", terms: "about story founders clinic history", run: () => goToTarget("about.html") },
-    { name: "Book a scan", kind: "Appointments", terms: "book appointment slot booking", run: () => goToTarget("book.html") },
-    { name: "Address and directions", kind: "Visit us", terms: "address location map directions kovilambakkam madipakkam medavakkam", run: () => goToTarget("book.html#visit") },
-    { name: "Common questions", kind: "Help", terms: "faq questions help", run: () => goToTarget("index.html#questions") },
-  ];
-
-  let results = [];
-  let active = -1;
-  const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const highlight = (name, q) => {
-    const i = name.toLowerCase().indexOf(q);
-    return i < 0 ? esc(name) : `${esc(name.slice(0, i))}<mark>${esc(name.slice(i, i + q.length))}</mark>${esc(name.slice(i + q.length))}`;
-  };
-
-  function score(item, q) {
-    const n = item.name.toLowerCase();
-    const t = item.terms.toLowerCase();
-    if (n.startsWith(q)) return 3;
-    if (n.split(/[\s/(]+/).some((w) => w.startsWith(q))) return 2;
-    if (t.includes(q)) return 1;
-    return 0;
-  }
-
-  function show() {
-    const q = input.value.trim().toLowerCase();
-    if (!q) {
-      results = SCANS.filter((s) => s.routine).map((s) => index.find((i) => i.name === s.name));
-    } else {
-      const seen = new Set();
-      results = index.map((item) => [item, score(item, q)]).filter(([, sc]) => sc > 0)
-        .sort((a, b) => b[1] - a[1]).map(([item]) => item)
-        .filter((item) => !seen.has(item.name) && seen.add(item.name)).slice(0, 8);
-    }
-    active = -1;
-    input.removeAttribute("aria-activedescendant");
-    list.innerHTML = results.length
-      ? results.map((r, i) => `<li role="option" id="res-${i}" aria-selected="false"><span><span class="res-name">${highlight(r.name, q)}</span><span class="res-kind">${esc(r.kind)}</span></span>${r.meta ? `<span class="res-meta">${esc(r.meta)}</span>` : ""}</li>`).join("")
-      : `<li class="search-empty" role="presentation">No scan matches “${esc(input.value.trim())}”. <a href="#book" data-close-search>Ask us on the booking form</a> and we'll guide you.</li>`;
-    if (!q) list.insertAdjacentHTML("afterbegin", '<li class="search-empty" role="presentation" style="padding:0.4rem 0.85rem 0.5rem;font-size:0.85rem">Routine pregnancy scans</li>');
-    list.hidden = false;
-    input.setAttribute("aria-expanded", "true");
-  }
-  function hide() { list.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); }
-  function setActive(i) {
-    const opts = $$('[role="option"]', list);
-    if (!opts.length) return;
-    active = (i + opts.length) % opts.length;
-    opts.forEach((o, j) => o.setAttribute("aria-selected", String(j === active)));
-    input.setAttribute("aria-activedescendant", opts[active].id);
-    opts[active].scrollIntoView({ block: "nearest" });
-  }
-  function choose(i) {
-    const r = results[i];
-    if (!r) return;
-    hide(); input.value = ""; input.blur();
-    wrap.classList.remove("is-open"); toggle.setAttribute("aria-expanded", "false");
-    r.run();
-  }
-
-  input.addEventListener("focus", show);
-  input.addEventListener("input", show);
-  input.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowDown") { e.preventDefault(); if (list.hidden) show(); setActive(active + 1); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); setActive(active - 1); }
-    else if (e.key === "Enter") { e.preventDefault(); choose(active >= 0 ? active : 0); }
-    else if (e.key === "Escape") { if (input.value) { input.value = ""; show(); } else { hide(); input.blur(); } }
-  });
-  list.addEventListener("pointerdown", (e) => {
-    const opt = e.target.closest('[role="option"]');
-    if (opt) { e.preventDefault(); choose(Number(opt.id.split("-")[1])); }
-    if (e.target.closest("[data-close-search]")) { e.preventDefault(); hide(); goToTarget("#book"); }
-  });
-  input.addEventListener("blur", () => setTimeout(hide, 120));
-
-  /* "/" focuses search, like many reference sites */
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "/" && !e.target.closest("input, textarea, select") && !e.metaKey && !e.ctrlKey) {
-      e.preventDefault();
-      if (!desktop.matches) { wrap.classList.add("is-open"); toggle.setAttribute("aria-expanded", "true"); }
-      input.focus();
-    }
-  });
-
-  toggle.addEventListener("click", () => {
-    const open = wrap.classList.toggle("is-open");
-    toggle.setAttribute("aria-expanded", String(open));
-    if (open) input.focus(); else hide();
-  });
-})();
-
 /* Mobile drawer */
 const drawer = $("#drawer");
 const navToggle = $(".nav-toggle");
@@ -523,7 +415,7 @@ drawer.addEventListener("keydown", (e) => {
 });
 desktop.addEventListener("change", (e) => { if (e.matches) closeDrawer(); });
 
-/* Compact header: the search row slides away after scrolling past the hero top */
+/* Compact header: the top row slides away after scrolling past the hero top */
 (function compact() {
   let ticking = false;
   const update = () => {
