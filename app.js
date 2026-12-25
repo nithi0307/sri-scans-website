@@ -336,14 +336,8 @@ function goToTarget(target) {
   const el = frag && onThisPage ? document.getElementById(frag) : null;
   if (!el) { location.href = target; return; }
   const smooth = reducedMotion.matches ? "auto" : "smooth";
-  if (el.matches(".svc-card")) {  // a card in the sideways row: bring the row into view, then the card
-    $("#services").scrollIntoView({ behavior: smooth, block: "start" });
-    const track = $("#svc-track");
-    track.scrollTo({ left: el.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft), behavior: smooth });
-    setTimeout(() => flash(el), 350);
-  } else {
-    el.scrollIntoView({ behavior: smooth, block: "start" });
-  }
+  el.scrollIntoView({ behavior: smooth, block: "start" });
+  if (el.matches(".svc-row")) setTimeout(() => flash(el), 350);
   history.replaceState(null, "", `#${frag}`);
 }
 
@@ -388,7 +382,7 @@ document.addEventListener("click", (e) => {
   const scanLink = e.target.closest("[data-goto-scan]");
   if (scanLink && list) { e.preventDefault(); closeDrawer(); goToScan(scanLink.dataset.gotoScan); return; }
   const svcLink = e.target.closest('a[href*="#svc-"]');
-  if (svcLink && $("#svc-track")) { e.preventDefault(); closeDrawer(); goToTarget(`#${svcLink.getAttribute("href").split("#")[1]}`); }
+  if (svcLink && $("#services")) { e.preventDefault(); closeDrawer(); goToTarget(`#${svcLink.getAttribute("href").split("#")[1]}`); }
 });
 
 /* Search: scans, services and pages, with keyboard support */
@@ -401,7 +395,7 @@ document.addEventListener("click", (e) => {
   const index = [
     ...SCANS.map((s) => ({ name: s.name, kind: s.routine ? "Pregnancy scan, for all mothers" : "Pregnancy scan, if advised", meta: s.dots ? "28, 32, 36 wk" : s.win.replace(/ weeks?/g, " wk").replace("11 wk to 13 wk 6 days", "11–13+6 wk").replace(/(\d+) to (\d+)/, "$1–$2").replace(/^At (the end of )?/, "").replace("From 10 to 11 wk onwards", "10+ wk"), terms: `${s.name} ${s.tags}`, run: () => goToScan(s.id) })),
     ...SERVICES.flatMap((svc) => {
-      const go = () => goToTarget(`${$("#svc-track") ? "" : "index.html"}#svc-${svc.id}`);
+      const go = () => goToTarget(`${$("#services") ? "" : "index.html"}#svc-${svc.id}`);
       return [
         { name: svc.title, kind: "Service group", terms: `${svc.title} ${svc.blurb}`, run: go },
         ...svc.items.map((item) => ({ name: item, kind: svc.title, terms: `${item} ${svc.title}`, run: go })),
@@ -557,40 +551,17 @@ desktop.addEventListener("change", (e) => { if (e.matches) closeDrawer(); });
   sections.forEach((s) => spy.observe(s));
 })();
 
-/* Services row: previous / next buttons and arrow keys */
-(function servicesScroller() {
-  const track = $("#svc-track");
-  if (!track) return;
-  const prev = $('[data-scroll="-1"]');
-  const next = $('[data-scroll="1"]');
-  const step = () => (track.querySelector(".svc-card")?.offsetWidth || 340) + 24;
-  const go = (dir) => track.scrollBy({ left: dir * step(), behavior: reducedMotion.matches ? "auto" : "smooth" });
-  const update = () => {
-    prev.disabled = track.scrollLeft <= 4;
-    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-  };
-  prev.addEventListener("click", () => go(-1));
-  next.addEventListener("click", () => go(1));
-  track.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
-  });
-  track.addEventListener("scroll", update, { passive: true });
-  window.addEventListener("resize", update);
-  update();
-})();
-
 /* Arriving from another page at index.html#scan-… or #svc-… */
 (function arrive() {
   const id = location.hash.slice(1);
   if (!id) return;
   if (id.startsWith("scan-") && list) requestAnimationFrame(() => goToScan(id.slice(5)));
-  else if (id.startsWith("svc-") && $("#svc-track")) setTimeout(() => goToTarget(`#${id}`), 150);
+  else if (id.startsWith("svc-") && $("#services")) setTimeout(() => goToTarget(`#${id}`), 150);
 })();
 
 /* ------------------------------------------------------------------
    Scan field: a live ultrasound "fan" of speckle dots with a slow
-   sonar sweep, drawn behind the hero. Decorative only.
+   sonar sweep, drawn behind the hero and the scan list. Decorative only.
    ------------------------------------------------------------------ */
 $$(".scan-field").forEach((canvas) => {
   const ctx = canvas.getContext("2d");

@@ -1,7 +1,7 @@
 /* Sri Scans — page sections (v2)
    VOICE   calm, clinical, confident: a specialist clinic, not a startup
    IDEA    the ultrasound screen: a dark field where a scan fan glows into view
-   PICTURE a live speckle fan with a slow sonar sweep in the hero; line drawings in scan fans on cards.
+   PICTURE a live speckle fan with a slow sonar sweep in the hero and behind the scan list; line drawings in scan fans on cards.
            Flat colour throughout: no gradients, frosted glass or glow
    COLOUR  logo indigo for depth, logo green for light and signal, white for reading
    LAYOUT  dark hero → cards overlapping its edge → dark stats → light, airy sections → dark close */
@@ -97,37 +97,21 @@
 .journey { background: var(--white); }
 .journey .tl-axis { background: transparent; }
 
-/* ---------- Services: sideways cards ---------- */
-.services2 { padding: var(--space-9) 0; background: var(--white); }
-.section-head-row { display: flex; justify-content: space-between; align-items: end; gap: var(--space-6); max-width: none; }
-.section-head-row > div:first-child { max-width: 62ch; }
-.scroller-btns { display: flex; gap: var(--space-2); flex: none; }
-.round-btn {
-  width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; cursor: pointer;
-  border: 1.5px solid var(--line); background: var(--white); color: var(--indigo);
-  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+/* ---------- Services: text list over the scan field ---------- */
+.services2 { position: relative; overflow: clip; isolation: isolate; background: var(--night-2); color: var(--white); }
+.services2 > .wrap { padding-block: var(--space-8); }
+.services2 .scan-field { opacity: 0.55; }   /* quieter than the hero: there is text all over it */
+.services2 h2, .services2 h3 { color: var(--white); }
+.services2 .section-head p { color: #D5DFED; }
+.svc-row {
+  display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.7fr) auto; gap: var(--space-3) var(--space-7); align-items: start;
+  padding: var(--space-5) 0; border-top: 1px solid rgba(255, 255, 255, 0.24);
 }
-.round-btn:hover:not(:disabled) { background: var(--indigo); color: var(--white); border-color: var(--indigo); }
-.round-btn:disabled { opacity: 0.4; cursor: default; }
-.svc-track {
-  --gutter: max(1.25rem, calc((100vw - 1180px) / 2));
-  display: grid; grid-auto-flow: column; grid-auto-columns: min(360px, 82vw); gap: var(--space-5);
-  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
-  padding: var(--space-3) var(--gutter) var(--space-6); scrollbar-width: thin; scrollbar-color: var(--line) transparent;
-}
-.svc-track:focus-visible { outline-offset: -3px; }
-.svc-card {
-  scroll-snap-align: start; display: flex; flex-direction: column; min-width: 0;
-  background: var(--white); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
-}
-.svc-art { height: 170px; padding: 10px 10px 0; background: var(--indigo); }
-.svc-art .illus { width: 100%; height: 100%; }
-.svc-body { padding: var(--space-5) var(--space-5) var(--space-4); display: flex; flex-direction: column; flex: 1; }
-.svc-body h3 { font-size: var(--fs-lg); }
-.svc-body p { margin-top: var(--space-2); color: var(--ink-2); font-size: 1rem; line-height: 1.5; }
-.svc-body ul { list-style: none; margin: var(--space-4) 0 var(--space-3); display: grid; gap: 0.45rem; flex: 1; align-content: start; }
-.svc-body li { position: relative; padding-left: 1.2rem; font-size: 0.98rem; line-height: 1.4; }
-.svc-body li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 7px; height: 7px; border-radius: 50%; border: 2px solid var(--green-logo); }
+.svc-row:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.24); }
+.svc-row h3 { font-size: var(--fs-lg); }
+.svc-row ul { list-style: none; columns: 2; column-gap: var(--space-6); }
+.svc-row li { break-inside: avoid; padding: 0.25rem 0; font-size: 1.06rem; line-height: 1.4; }
+.svc-row .text-link-light { margin-top: -6px; min-width: 12.5rem; }
 
 /* ---------- Split: radiologist teaser ---------- */
 .split { padding: var(--space-9) 0; background: var(--sky); }
@@ -229,6 +213,10 @@
 @media (max-width: 960px) {
   .hero-dark-grid, .stats-grid, .split-grid, .story-grid, .prep-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-dark { padding-bottom: 190px; }
+  /* the list is several screens tall here, so one screen-sized fan stays put while it scrolls */
+  .services2 .scan-field { position: sticky; inset: 0 auto auto 0; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; }
+  .svc-row { grid-template-columns: minmax(0, 1fr); }
+  .svc-row .text-link-light { justify-self: start; min-width: 0; margin-top: 0; }
   .split-visual { max-width: 420px; }
   .split-badge { left: 12px; }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -240,8 +228,8 @@
   .explore-row { grid-template-columns: repeat(5, 72%); }
   .explore-card { height: 190px; }
   .stat-list { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
-  .section-head-row { flex-direction: column; align-items: start; }
-  .services2, .split { padding: var(--space-8) 0; }
+  .svc-row ul { columns: 1; }
+  .split { padding: var(--space-8) 0; }
   .footer-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -277,7 +265,6 @@
 .site-footer .btn-light { color: var(--indigo); }
 .site-footer .btn-light:hover { color: var(--night); text-decoration: none; }
 .site-footer ul a, .site-footer p { font-size: 0.98rem; }
-.services2 { padding-top: var(--space-8); }
 .field input, .field select { height: 48px; }
 
 /* Booking consent */

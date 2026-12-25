@@ -9,7 +9,7 @@ Website for **Sri Scans**, a fetal and women's ultrasound clinic in Kovilambakka
 
 | Page | What's on it |
 |---|---|
-| `index.html` (Home) | Live ultrasound "scan field" hero with the pregnancy week finder, illustrated scan cards, stats, pregnancy scan timeline, sideways service cards, radiologist teaser, common questions |
+| `index.html` (Home) | Live ultrasound "scan field" hero with the pregnancy week finder, illustrated scan cards, stats, pregnancy scan timeline, a text list of all scans over the scan field, radiologist teaser, common questions |
 | `about.html` | Clinic story, accreditations, full radiologist profile |
 | `book.html` | Booking steps, WhatsApp booking form (pre-filled from "Book this scan" links), address and directions, what to bring |
 
@@ -24,7 +24,7 @@ The three pages share one header, footer and service list, so they're assembled 
 | `pages/` | The main content of each page |
 | `partials/` | Shared head, header and footer |
 | `fragments/` | Sections reused across pages (week finder, timeline, FAQ, doctor, booking form) |
-| `services.json` | Service groups, used for the service cards and site-wide search |
+| `services.json` | Service groups, used for the scan list and site-wide search |
 | `build.py` | Puts it all together |
 
 After editing anything in `_src/`, rebuild:

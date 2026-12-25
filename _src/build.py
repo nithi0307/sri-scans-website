@@ -51,7 +51,7 @@ PAGES = {
     },
 }
 
-# Line illustrations in a scan "fan", used on explore and service cards
+# Line illustrations in a scan "fan", used on the explore cards
 FAN = '<path class="fan" d="M80 6 L22 90 Q80 106 138 90 Z"/><path class="fan-arc" d="M45 60 Q80 72 115 60"/><path class="fan-arc" d="M33 76 Q80 90 127 76"/>'
 ILLUS = {
     "pregnancy": '<circle class="ln" cx="70" cy="52" r="12"/><path class="ln" d="M81 57 C97 56 104 70 97 79 C90 87 76 84 73 74"/><path class="ln g" d="M64 49 q3 -3 6 0"/>',
@@ -74,24 +74,20 @@ def illus(key):
     return f'<svg class="illus" viewBox="0 0 160 100" aria-hidden="true" focusable="false">{FAN}{ILLUS[key]}</svg>'
 
 
-def service_cards(services):
+def service_list(services):
     out = []
     for s in services:
         items = "".join(f"<li>{html.escape(i)}</li>" for i in s["items"])
         if s["id"] == "obstetric":
-            link = '<a class="text-link" href="#journey">Find your scan by week</a>'
+            link = '<a class="text-link-light" href="#journey">Find your scan by week</a>'
         else:
             q = html.escape(BOOK_AS[s["id"]], quote=True).replace(" ", "+")
-            link = f'<a class="text-link" href="book.html?scan={q}">Book this scan</a>'
-        out.append(f"""        <article class="svc-card" id="svc-{s['id']}">
-          <div class="svc-art">{illus(s['illus'])}</div>
-          <div class="svc-body">
+            link = f'<a class="text-link-light" href="book.html?scan={q}">Book this scan</a>'
+        out.append(f"""          <div class="svc-row" id="svc-{s['id']}">
             <h3>{html.escape(s['title'])}</h3>
-            <p>{html.escape(s['blurb'])}</p>
             <ul>{items}</ul>
             {link}
-          </div>
-        </article>""")
+          </div>""")
     return "\n".join(out)
 
 
@@ -125,7 +121,7 @@ def build(out_dir: Path, preview: bool):
         "{{DOCTOR}}": read("fragments/doctor.html"),
         "{{BOOK}}": read("fragments/book.html"),
         "{{CTA_BAND}}": CTA_BAND,
-        "{{SERVICE_CARDS}}": service_cards(services),
+        "{{SERVICE_LIST}}": service_list(services),
     }
     for name, meta in PAGES.items():
         body = read(f"pages/{name}.html")
